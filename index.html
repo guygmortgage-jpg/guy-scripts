@@ -1,534 +1,129 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>תסריטים לטלפרומפטר</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<title>המשימות שלי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf7fd;--card:#fff;--ink:#211c28;--muted:#514a57;--night:#2e1338;--purple:#5c2469;--line:#e6dcea;--ok:#1d7a4d;--gold:#c6a15b;--soft:#f3eaf6;--font:'Rubik',system-ui,'Segoe UI',Arial,sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;direction:rtl}
-.wrap{max-width:680px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand b{font-size:15px;color:var(--night)}
-.hf{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.hf img{height:40px;width:auto}
-h1{margin:0;font-size:30px;line-height:1.15;color:var(--night);text-wrap:balance}
-.steps{margin:0;padding-inline-start:22px;display:grid;gap:4px;color:var(--muted)}
-.jump{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px}
-.jump a{min-width:42px;text-align:center;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--purple);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
-.jump a.s-done{background:#e3f3ea;border-color:var(--ok);color:var(--ok)}
-.jump a.s-bad,.jump a.s-edit{background:#fff4dc;border-color:#b07d12;color:#7a5507}
-.jump a.s-del{background:#fbe5e7;border-color:#b3261e;color:#b3261e;text-decoration:line-through}
-.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
-.sum p{margin:0;color:var(--muted);font-size:15px}
-.st{display:flex;flex-wrap:wrap;gap:6px}
-.st button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 15px var(--font);padding:9px 14px;min-height:42px;cursor:pointer}
-.st button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.st button[aria-pressed="true"][data-s="done"]{background:var(--ok);border-color:var(--ok);color:#fff}
-.st button[aria-pressed="true"][data-s="bad"],.st button[aria-pressed="true"][data-s="edit"]{background:#b07d12;border-color:#b07d12;color:#fff}
-.st button[aria-pressed="true"][data-s="del"]{background:#b3261e;border-color:#b3261e;color:#fff}
-.note{width:100%;font:16px var(--font);padding:10px 12px;border:1px solid var(--line);border-radius:10px;direction:rtl;background:var(--card);color:var(--ink)}
-article.is-del{opacity:.55}article.is-done{border-color:var(--ok)}
-.list{display:grid;gap:16px}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;scroll-margin-top:64px;display:grid;gap:8px}
-article header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-h3{margin:0;font-size:20px;color:var(--night);min-width:0}.num{display:block;font-size:13px;font-weight:500;color:var(--purple)}
-.copy{appearance:none;border:0;border-radius:999px;background:var(--purple);color:#fff;font:700 16px var(--font);padding:12px 22px;cursor:pointer;min-height:46px}
-.copy:hover{background:var(--night)}.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.copy.done{background:var(--ok)}
-.screen{background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;color:var(--night)}
-.screen span,.fmt span{display:block;font-size:12px;font-weight:500;color:var(--purple)}
-.fmt{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--ink)}
-.why{border-style:solid;border-color:var(--gold);background:#fffaf0}
-.lab{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
-.hook{margin:0;font-size:20px;font-weight:700;color:var(--night);border-inline-start:4px solid var(--gold);padding-inline-start:10px}
-.body{margin:0;white-space:pre-line}.end{font-weight:500;color:var(--purple)}
-textarea{width:100%;min-height:180px;font:16px var(--font);direction:rtl}
-@media(max-width:480px){.copy{width:100%}h1{font-size:26px}}
+:root{--night:#2e1338;--purple:#5c2469;--gold:#c6a15b;--bg:#f6f2f8;--card:#fff;--ink:#211c28;--muted:#5d5566;--line:#e6dcea;--ok:#1d7a4d;--film:#b4232f;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Rubik,Arial,sans-serif;color:var(--ink);font-size:16.5px;line-height:1.55;direction:rtl}
+header.top{background:linear-gradient(110deg,var(--night),var(--purple));color:#fff;padding:22px 16px 18px}
+header.top h1{margin:0;font-size:27px;line-height:1.15}header.top p{margin:6px 0 0;opacity:.85;font-size:14.5px}
+nav{position:sticky;top:0;z-index:5;background:var(--night);display:flex;gap:4px;padding:8px;overflow-x:auto}
+nav button{flex:1;min-width:76px;border:0;border-radius:999px;padding:10px 10px;font:inherit;font-weight:700;font-size:15px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--gold);color:var(--night)}
+nav .n{display:inline-block;min-width:20px;margin-inline-start:4px;border-radius:99px;background:#b4232f;color:#fff;font-size:12px;padding:0 5px}
+main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+section[hidden]{display:none}
+h2{color:var(--purple);font-size:20px;margin:22px 2px 10px}h2 small{color:var(--muted);font-weight:400}
+.box{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 14px rgba(46,19,56,.07)}
+.box h3{margin:0 0 8px;font-size:17px;color:var(--night)}.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0}
+.empty{color:var(--muted)}
+.rules{font-size:14.5px;color:var(--muted)}
+.day{background:var(--card);border-radius:16px;margin:10px 0;overflow:hidden;box-shadow:0 3px 10px rgba(46,19,56,.06)}
+.day.today{outline:3px solid var(--gold)}.day.past{opacity:.55}
+.dh{background:#efe6f3;color:var(--night);font-weight:800;padding:6px 14px;font-size:15px}.day.today .dh{background:var(--gold)}
+.day.today .dh::after{content:" · היום"}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tm{font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums}
+.tt small{display:block;color:var(--film);font-weight:700;font-size:13px}
+.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#eee}
+.row.posted .st{background:#e3f3ea;color:var(--ok)}.row.ready .st{background:#eef0ff;color:#33449a}.row.film .st{background:#fde8ea;color:var(--film)}.row.write .st,.row.edit .st{background:#fff4db;color:#7a5a12}
+.row.done-film .st{background:#e3f3ea;color:var(--ok)}
+.go{grid-column:2/4;font-size:14px;font-weight:700;color:var(--purple)}
+.scr{background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 14px rgba(46,19,56,.08);border-inline-start:5px solid var(--film)}
+.scr.isfilmed{border-inline-start-color:var(--ok);opacity:.7}
+.scr header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.scr h3{margin:0;font-size:18px;color:var(--night);flex-basis:100%}
+.lbl{background:var(--night);color:var(--gold);font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px}
+.when{font-size:14px;color:var(--muted)}.when b{color:var(--film)}
+.meta{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.copy{border:0;border-radius:999px;background:var(--purple);color:#fff;font:inherit;font-weight:700;padding:11px 18px;cursor:pointer}
+.copy.ok{background:var(--ok)}
+.filmed{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--ok)}.filmed input,.task input{width:22px;height:22px;accent-color:var(--purple)}
+details>summary{cursor:pointer}
+.scr details{margin-top:10px}.scr details summary{color:var(--purple);font-weight:700;font-size:14.5px}
+.txt b{display:block;margin-top:10px;color:var(--purple);font-size:13.5px}.txt p{margin:2px 0 0;font-size:17px;line-height:1.75}
+.cue{color:#8a7f91;font-size:14px}
+h3.sub{margin:22px 2px 4px;color:var(--night)}h3.sub small{color:var(--film)}.note{margin:0 2px 6px;color:var(--muted);font-size:14.5px}
+.task{background:var(--card);border-radius:16px;margin:10px 0;box-shadow:0 3px 10px rgba(46,19,56,.07);border-inline-start:5px solid var(--gold)}
+.task summary{display:flex;gap:10px;align-items:center;padding:13px 14px;list-style:none}.task summary::-webkit-details-marker{display:none}
+.task .t{flex:1;font-weight:600}.due{font-size:12.5px;background:#fde8ea;color:var(--film);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.task.done{opacity:.5}.task.done .t{text-decoration:line-through}
+.task .body{padding:0 16px 14px}.task ol{margin:0;padding-inline-start:20px}.task li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{background:#efe6f3;color:var(--purple);border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:14.5px}
+.loc{font-size:13.5px;color:var(--muted);padding:6px 4px}
+.after{color:var(--muted);font-size:14.5px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;display:none;z-index:9}
 </style></head><body>
-<div class="wrap">
-<div class="brand"><b>גיא ג׳רפי · ייעוץ משכנתאות ופיננסים</b><span class="hf">חבר ב<img src="data:image/png;base64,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" alt="התאחדות יועצי המשכנתאות"></span></div>
-<h1>מחיר למשתכן (דירה בהנחה): כל התסריטים</h1>
-<ol class="steps"><li>בוחרים תסריט ולוחצים "העתק לטלפרומפטר", ואז מדביקים באפליקציה.</li><li>את הפתיח אומרים בלי הקדמה, בלי "היי" ובלי שם: ישר למשפט, בקצב, ומסתכלים למצלמה.</li><li>כל סרטון 35–50 שניות. בכל תסריט כתוב איך מצלמים ולמה הוא עוצר גלילה.</li><li>מה שכתוב בסוגריים מרובעים [כך] הוא הוראה או מקום למלא, ולא אומרים אותו.</li><li>טעית? עוצרים שנייה ואומרים שוב את כל המשפט.</li><li>בסוף מחכים שנייה לפני שעוצרים, ומעלים את הקבצים לתיקיית הטלפרומפטר ב-Drive.</li></ol>
-<div class="sum"><p id="sumtxt">עוד לא סימנת אף תסריט. מתחת לכל תסריט אפשר לבחור: צולם, לא טוב, למחוק או לערוך.</p><button type="button" class="copy" id="sendsum">העתק את הבחירות לשליחה ל-Claude</button><textarea hidden id="sumbox" aria-label="סיכום להעתקה"></textarea></div>
-<nav class="jump" aria-label="מעבר לתסריט"><a href="#v1" data-n="1">1</a><a href="#v2" data-n="2">2</a><a href="#v3" data-n="3">3</a><a href="#v4" data-n="4">4</a><a href="#v5" data-n="5">5</a><a href="#v6" data-n="6">6</a><a href="#v7" data-n="7">7</a><a href="#v8" data-n="8">8</a><a href="#v9" data-n="9">9</a><a href="#v10" data-n="10">10</a><a href="#v11" data-n="11">★1</a><a href="#v12" data-n="12">★2</a><a href="#v14" data-n="14">★3</a><a href="#v13" data-n="13">12</a></nav>
-<div class="list">
-<article id="v1"><header><h3><span class="num">טיפ 1</span>אישור זכאות (מצלם)</h3><button type="button" class="copy" data-n="1">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>אישור זכאות: בלעדיו לא נרשמים · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-6.12 (א׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">בלי המסמך הזה, אתם לא בהגרלה.
-וזה לוקח עד 10 ימי עבודה.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 1: אישור זכאות.
-מוציאים אותו באינטרנט, ב-200 ₪.
-[על המסך: אלונים · מילגם · מעוף · 200 ₪ · תקף לשנה]
-מי שיחכה שההרשמה תיפתח,
-יכול לגלות שהאישור לא הגיע בזמן.
-אז לא מחכים. מוציאים אותו השבוע.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t1" aria-label="טקסט להעתקה">בלי המסמך הזה, אתם לא בהגרלה.
-וזה לוקח עד 10 ימי עבודה.
-
-טיפ מספר 1: אישור זכאות.
-מוציאים אותו באינטרנט, ב-200 ₪.
-[על המסך: אלונים · מילגם · מעוף · 200 ₪ · תקף לשנה]
-מי שיחכה שההרשמה תיפתח,
-יכול לגלות שהאישור לא הגיע בזמן.
-אז לא מחכים. מוציאים אותו השבוע.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 1"><button type="button" data-n="1" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="1" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="1" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="1" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="1" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 1"></article>
-<article id="v2"><header><h3><span class="num">טיפ 2</span>מי בכלל זכאי (מדבר ואני מראה)</h3><button type="button" class="copy" data-n="2">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>מי זכאי? 2 תנאים · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-7.12 (ב׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">חושבים שאתם זכאים לדירה בהנחה?
-בואו נבדוק את זה ב-20 שניות.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 2: מי זכאי.
-תנאי ראשון: אין לכם דירה,
-ולא הייתה לכם ב-3 השנים האחרונות.
-[על המסך: בלי דירה 3 שנים · גם לא יותר מ-1/3 דירה]
-תנאי שני: אתם זוג, הורים,
-או יחידים מגיל 35.
-[על המסך: 4 הקבוצות, כולל יחידים מגיל 21 עם נכות מוכרת]
-ועוד דבר חשוב:
-קניתם דירה בדרך? הזכייה יכולה להתבטל.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t2" aria-label="טקסט להעתקה">חושבים שאתם זכאים לדירה בהנחה?
-בואו נבדוק את זה ב-20 שניות.
-
-טיפ מספר 2: מי זכאי.
-תנאי ראשון: אין לכם דירה,
-ולא הייתה לכם ב-3 השנים האחרונות.
-[על המסך: בלי דירה 3 שנים · גם לא יותר מ-1/3 דירה]
-תנאי שני: אתם זוג, הורים,
-או יחידים מגיל 35.
-[על המסך: 4 הקבוצות, כולל יחידים מגיל 21 עם נכות מוכרת]
-ועוד דבר חשוב:
-קניתם דירה בדרך? הזכייה יכולה להתבטל.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 2"><button type="button" data-n="2" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="2" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="2" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="2" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="2" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 2"></article>
-<article id="v3"><header><h3><span class="num">טיפ 3</span>עדיפות לבני המקום (מצלם)</h3><button type="button" class="copy" data-n="3">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>בני המקום: היתרון שרוב האנשים לא מכירים · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-9.12 (ד׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">גרתם באחת הערים שבהגרלה?
-יכול להיות שיש לכם יתרון גדול.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 3: בני המקום.
-מי שגר בעיר 3 שנים אחרונות,
-מקבל עדיפות על חלק מהדירות שם.
-[על המסך: 3 השנים האחרונות, או 4 מתוך 10]
-אבל שימו לב:
-קובעת רק הכתובת שרשומה במשרד הפנים.
-גרתם שם, אבל הכתובת שלכם רשומה במקום אחר?
-זה לא נחשב.
-אז תבדקו עכשיו מה רשום אצלכם.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t3" aria-label="טקסט להעתקה">גרתם באחת הערים שבהגרלה?
-יכול להיות שיש לכם יתרון גדול.
-
-טיפ מספר 3: בני המקום.
-מי שגר בעיר 3 שנים אחרונות,
-מקבל עדיפות על חלק מהדירות שם.
-[על המסך: 3 השנים האחרונות, או 4 מתוך 10]
-אבל שימו לב:
-קובעת רק הכתובת שרשומה במשרד הפנים.
-גרתם שם, אבל הכתובת שלכם רשומה במקום אחר?
-זה לא נחשב.
-אז תבדקו עכשיו מה רשום אצלכם.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 3"><button type="button" data-n="3" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="3" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="3" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="3" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="3" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 3"></article>
-<article id="v4"><header><h3><span class="num">טיפ 4</span>משרתי מילואים (מצלם)</h3><button type="button" class="copy" data-n="4">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>מילואים? עד חצי מהדירות שמורות לכם · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-10.12 (ה׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">משרתי מילואים:
-חצי מהדירות בהגרלה יכולות להיות שלכם.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 4.
-עד חצי מהדירות בהגרלה שמורות למשרתי מילואים.
-ומתוכן, רבע ללוחמים.
-[על המסך: עד 50% · מתוכן 25% ללוחמים]
-אני בעצמי מילואימניק,
-ואני שמח שזה מגיע לכם.
-רק תדעו:
-החצי הזה הוא המקסימום.
-בפועל, זה תלוי בכמה נרשמו.
-תייגו חבר מהמילואים שצריך לשמוע את זה.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t4" aria-label="טקסט להעתקה">משרתי מילואים:
-חצי מהדירות בהגרלה יכולות להיות שלכם.
-
-טיפ מספר 4.
-עד חצי מהדירות בהגרלה שמורות למשרתי מילואים.
-ומתוכן, רבע ללוחמים.
-[על המסך: עד 50% · מתוכן 25% ללוחמים]
-אני בעצמי מילואימניק,
-ואני שמח שזה מגיע לכם.
-רק תדעו:
-החצי הזה הוא המקסימום.
-בפועל, זה תלוי בכמה נרשמו.
-תייגו חבר מהמילואים שצריך לשמוע את זה.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 4"><button type="button" data-n="4" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="4" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="4" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="4" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="4" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 4"></article>
-<article id="v5"><header><h3><span class="num">טיפ 5</span>איך נרשמים להגרלה (מדבר ואני מראה)</h3><button type="button" class="copy" data-n="5">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>איך נרשמים להגרלה, צעד אחרי צעד · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-45 שניות. על המסך אראה המחשה מונפשת של מסכי ההרשמה, צעד אחרי צעד.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-11.12 (ו׳) 07:00. הורחב ב-6.12 לבקשת גיא: 5 צעדים מלאים, עם המחשה של מסכי ההרשמה על המסך.</div>
-<div class="lab">הפתיח</div><p class="hook">אפשר להפסיד את הדירה עוד לפני ההגרלה.
-כבר בהרשמה.</p>
-<div class="lab">התסריט</div><p class="body">אז אני ממשיך בסדרת הטיפים למחיר למשתכן, דירה בהנחה.
-קבלו טיפ מספר 5: איך נרשמים, צעד אחרי צעד.
-אחד: כשההרשמה נפתחת, יש לכם לפחות 8 ימים.
-נכנסים לאתר ההרשמה להגרלות.
-[על המסך: המחשה · אתר ההרשמה להגרלות · פתוח לפחות 8 ימים]
-שתיים: מתחברים עם תעודת זהות ומספר אישור הזכאות.
-[על המסך: המחשה · מסך כניסה · ת״ז + מספר אישור זכאות]
-שלוש: נכנסים לרשימת הפרויקטים, ובוחרים עד 3 יישובים.
-[על המסך: רשימת יישובים · ✓ עד 3]
-ארבע, ועכשיו שימו לב, כאן אנשים טועים:
-בכל יישוב מסמנים את כל הפרויקטים שמתאימים לכם.
-אני אתן לכם דוגמה. זוג שגר ברחובות.
-בוחרים את רחובות, כי שם הם בני מקום, ועוד 2 יישובים.
-ובכל אחד מהם מסמנים כמה פרויקטים.
-[על המסך: רחובות ✓✓✓ · יישוב 2 ✓✓ · יישוב 3 ✓✓]
-ההגבלה היא על יישובים, לא על פרויקטים.
-חמש: מאשרים את התקנון, ומקבלים במייל אישור הרשמה.
-[על המסך: ✅ אישור הרשמה במייל · שמרו אותו]
-וההגרלה נערכת בדרך כלל תוך 10 ימים מסגירת ההרשמה. התוצאות מגיעות במייל.</p>
-<div class="lab">סיום</div><p class="body end">כל יום טיפ אחד עד ההגרלה, ובקרוב מדריך חדש.
-תעקבו כדי שלא תפספסו, ושימו לייק אם אהבתם.
-[בטיקטוק על המסך: אהבתם? שימו לב ❤️ ועקבו]
-אני גיא ג׳רפי, יועץ משכנתאות ופיננסים. בהצלחה.</p>
-<textarea hidden id="t5" aria-label="טקסט להעתקה">אפשר להפסיד את הדירה עוד לפני ההגרלה.
-כבר בהרשמה.
-
-אז אני ממשיך בסדרת הטיפים למחיר למשתכן, דירה בהנחה.
-קבלו טיפ מספר 5: איך נרשמים, צעד אחרי צעד.
-אחד: כשההרשמה נפתחת, יש לכם לפחות 8 ימים.
-נכנסים לאתר ההרשמה להגרלות.
-[על המסך: המחשה · אתר ההרשמה להגרלות · פתוח לפחות 8 ימים]
-שתיים: מתחברים עם תעודת זהות ומספר אישור הזכאות.
-[על המסך: המחשה · מסך כניסה · ת״ז + מספר אישור זכאות]
-שלוש: נכנסים לרשימת הפרויקטים, ובוחרים עד 3 יישובים.
-[על המסך: רשימת יישובים · ✓ עד 3]
-ארבע, ועכשיו שימו לב, כאן אנשים טועים:
-בכל יישוב מסמנים את כל הפרויקטים שמתאימים לכם.
-אני אתן לכם דוגמה. זוג שגר ברחובות.
-בוחרים את רחובות, כי שם הם בני מקום, ועוד 2 יישובים.
-ובכל אחד מהם מסמנים כמה פרויקטים.
-[על המסך: רחובות ✓✓✓ · יישוב 2 ✓✓ · יישוב 3 ✓✓]
-ההגבלה היא על יישובים, לא על פרויקטים.
-חמש: מאשרים את התקנון, ומקבלים במייל אישור הרשמה.
-[על המסך: ✅ אישור הרשמה במייל · שמרו אותו]
-וההגרלה נערכת בדרך כלל תוך 10 ימים מסגירת ההרשמה. התוצאות מגיעות במייל.
-כל יום טיפ אחד עד ההגרלה, ובקרוב מדריך חדש.
-תעקבו כדי שלא תפספסו, ושימו לייק אם אהבתם.
-[בטיקטוק על המסך: אהבתם? שימו לב ❤️ ועקבו]
-אני גיא ג׳רפי, יועץ משכנתאות ופיננסים. בהצלחה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 5"><button type="button" data-n="5" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="5" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="5" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="5" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="5" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 5"></article>
-<article id="v6"><header><h3><span class="num">טיפ 6</span>כמה הון עצמי באמת צריך (מדבר ואני מראה)</h3><button type="button" class="copy" data-n="6">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>אין דבר כזה 10% הון עצמי · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-13.12 (א׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">שמעתם שבדירה בהנחה צריך 10% הון עצמי?
-אין דבר כזה.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 6: כמה הון עצמי באמת צריך.
-יש רק 2 כללים.
-כלל 1: המינימום הוא 100,000 ₪.
-ומי שמקבל מענק של 40,000 או 60,000 ₪,
-המינימום שלו 60,000 ₪.
-[על המסך: 100,000 ₪ · עם מענק: 60,000 ₪]
-כלל 2: ביום החתימה משלמים לקבלן 7% מהמחיר,
-מהכסף שלכם.
-בדירה של 1,800,000 ₪, זה 126,000 ₪.
-[על המסך: 7% × 1,800,000 = 126,000 ₪]
-אז צריך את הגבוה מבין השניים.
-לא 10%. תבדקו את המספרים שלכם.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t6" aria-label="טקסט להעתקה">שמעתם שבדירה בהנחה צריך 10% הון עצמי?
-אין דבר כזה.
-
-טיפ מספר 6: כמה הון עצמי באמת צריך.
-יש רק 2 כללים.
-כלל 1: המינימום הוא 100,000 ₪.
-ומי שמקבל מענק של 40,000 או 60,000 ₪,
-המינימום שלו 60,000 ₪.
-[על המסך: 100,000 ₪ · עם מענק: 60,000 ₪]
-כלל 2: ביום החתימה משלמים לקבלן 7% מהמחיר,
-מהכסף שלכם.
-בדירה של 1,800,000 ₪, זה 126,000 ₪.
-[על המסך: 7% × 1,800,000 = 126,000 ₪]
-אז צריך את הגבוה מבין השניים.
-לא 10%. תבדקו את המספרים שלכם.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 6"><button type="button" data-n="6" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="6" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="6" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="6" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="6" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 6"></article>
-<article id="v7"><header><h3><span class="num">טיפ 7</span>איך בוחרים 3 יישובים (מצלם)</h3><button type="button" class="copy" data-n="7">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>איך בוחרים 3 יישובים · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-14.12 (ב׳) 19:30. פתיח חד שעוצר גלילה, מידע אחד ברור, וסיום שמזמין לטיפ הבא ולמעקב.</div>
-<div class="lab">הפתיח</div><p class="hook">3 יישובים.
-זו ההחלטה שהכי משפיעה על הסיכוי שלכם לזכות.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 7.
-הטעות הנפוצה: לבחור 3 יישובים מבוקשים במרכז,
-ולהישאר בלי כלום.
-אני ממליץ לבנות 3 בחירות שונות.
-בחירה 1: החלום. היישוב שהכי רוצים.
-[על המסך: 1 · החלום]
-בחירה 2: האיזון. מתאים לכם, עם פחות תחרות.
-[על המסך: 2 · האיזון]
-בחירה 3: הסיכוי. הרבה דירות, ומעט נרשמים.
-אבל רק יישוב שבאמת הייתם גרים בו.
-[על המסך: 3 · הסיכוי]</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t7" aria-label="טקסט להעתקה">3 יישובים.
-זו ההחלטה שהכי משפיעה על הסיכוי שלכם לזכות.
-
-טיפ מספר 7.
-הטעות הנפוצה: לבחור 3 יישובים מבוקשים במרכז,
-ולהישאר בלי כלום.
-אני ממליץ לבנות 3 בחירות שונות.
-בחירה 1: החלום. היישוב שהכי רוצים.
-[על המסך: 1 · החלום]
-בחירה 2: האיזון. מתאים לכם, עם פחות תחרות.
-[על המסך: 2 · האיזון]
-בחירה 3: הסיכוי. הרבה דירות, ומעט נרשמים.
-אבל רק יישוב שבאמת הייתם גרים בו.
-[על המסך: 3 · הסיכוי]
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 7"><button type="button" data-n="7" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="7" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="7" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="7" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="7" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 7"></article>
-<article id="v8"><header><h3><span class="num">טיפ 8</span>המחשבון שלי: כמה משכנתא תקבלו בדירה בהנחה (מצלם + הקלטת מסך)</h3><button type="button" class="copy" data-n="8">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>כמה משכנתא תקבלו בדירה בהנחה? המחשבון · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמך (פתיח והסבר), ובאמצע אני מראה הקלטת מסך של המחשבון שלך עם הדוגמה, ואתה בעיגול קטן בפינה. מה שבסוגריים [כך] יופיע על המסך ולא אומרים אותו. כ-50 שניות. בסוף מצלמים 2 גרסאות של השורה האחרונה.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-16.12 (ד׳) 19:30. נכתב מחדש ב-6.12 לבקשת גיא: הדגמה של המחשבון guy-gerafi.netlify.app/dira.html. כל המספרים נבדקו במחשבון החי: חוזה 1,800,000, שמאות 2,500,000, הכנסה 20,000, הון עצמי 225,000 ← שווי 2,100,000, משכנתא 1,575,000, הון עצמי 225,000, החזר 7,875 ₪ (39.4%). 7.12: פתיח חדש (כמעט 90% מימון), נבדק מול המחשבון: 1,575,000 מתוך 1,800,000 = 87.5%.</div>
-<div class="lab">הפתיח</div><p class="hook">דירה ב-1,800,000 ₪.
-משכנתא של 1,575,000 ₪.
-איך הבנק מממן כמעט 90% מהמחיר?</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 8: כמה משכנתא באמת תקבלו.
-בדירה רגילה, הבנק מממן לפי הנמוך: המחיר בחוזה או השמאות.
-בדירה בהנחה זה שונה.
-הבנק מממן לפי השמאות. כלומר, לפי כמה הדירה באמת שווה.
-אבל יש תקרה: השמאות נחשבת עד 2,100,000 ₪.
-[על המסך: שמאות עד 2,100,000 ← לפי השמאות · שמאות מעל ← 2,100,000 · חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]
-ואת כל החישוב הזה, לא צריך לעשות לבד.
-בניתי מחשבון. בואו נראה דוגמה.
-[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]
-מחיר בחוזה: 1,800,000. שמאות: 2,500,000.
-הכנסה נטו: 20,000 ₪. הון עצמי: 225,000.
-[על המסך: ממלאים את 4 השדות]
-והתוצאה:
-הבנק מחשב לפי 2,100,000, כי זו התקרה.
-משכנתא של 1,575,000 ₪, 75% מהשווי.
-הון עצמי שצריך: 225,000 ₪.
-והחזר חודשי משוער: 7,875 ₪.
-[על המסך: 2,100,000 · 1,575,000 · 225,000 · 7,875 ₪ · מודגשים אחד אחרי השני]
-שימו לב:
-הדירה עולה 1,800,000,
-והבנק מממן 1,575,000.
-כמעט 90% מימון. זה בדיוק היתרון של דירה בהנחה.</p>
-<div class="lab">סיום</div><p class="body end">גרסה 1 (אינסטגרם): רוצים את המחשבון? עקבו אחריי, ושלחו לי בהודעה פרטית את המילה "מחשבון". הקישור יגיע אליכם מיד.
-גרסה 2 (פייסבוק, טיקטוק ויוטיוב): רוצים את המחשבון? הקישור בביו.
-[צלם את שתי הגרסאות, כל אחת בטייק נפרד. אני מכניס לכל רשת את הגרסה שלה]
-חכו לסרטון הבא, ועקבו שלא תפספסו. בהצלחה.</p>
-<textarea hidden id="t8" aria-label="טקסט להעתקה">דירה ב-1,800,000 ₪.
-משכנתא של 1,575,000 ₪.
-איך הבנק מממן כמעט 90% מהמחיר?
-
-טיפ מספר 8: כמה משכנתא באמת תקבלו.
-בדירה רגילה, הבנק מממן לפי הנמוך: המחיר בחוזה או השמאות.
-בדירה בהנחה זה שונה.
-הבנק מממן לפי השמאות. כלומר, לפי כמה הדירה באמת שווה.
-אבל יש תקרה: השמאות נחשבת עד 2,100,000 ₪.
-[על המסך: שמאות עד 2,100,000 ← לפי השמאות · שמאות מעל ← 2,100,000 · חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]
-ואת כל החישוב הזה, לא צריך לעשות לבד.
-בניתי מחשבון. בואו נראה דוגמה.
-[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]
-מחיר בחוזה: 1,800,000. שמאות: 2,500,000.
-הכנסה נטו: 20,000 ₪. הון עצמי: 225,000.
-[על המסך: ממלאים את 4 השדות]
-והתוצאה:
-הבנק מחשב לפי 2,100,000, כי זו התקרה.
-משכנתא של 1,575,000 ₪, 75% מהשווי.
-הון עצמי שצריך: 225,000 ₪.
-והחזר חודשי משוער: 7,875 ₪.
-[על המסך: 2,100,000 · 1,575,000 · 225,000 · 7,875 ₪ · מודגשים אחד אחרי השני]
-שימו לב:
-הדירה עולה 1,800,000,
-והבנק מממן 1,575,000.
-כמעט 90% מימון. זה בדיוק היתרון של דירה בהנחה.
-גרסה 1 (אינסטגרם): רוצים את המחשבון? עקבו אחריי, ושלחו לי בהודעה פרטית את המילה "מחשבון". הקישור יגיע אליכם מיד.
-גרסה 2 (פייסבוק, טיקטוק ויוטיוב): רוצים את המחשבון? הקישור בביו.
-[צלם את שתי הגרסאות, כל אחת בטייק נפרד. אני מכניס לכל רשת את הגרסה שלה]
-חכו לסרטון הבא, ועקבו שלא תפספסו. בהצלחה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 8"><button type="button" data-n="8" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="8" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="8" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="8" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="8" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 8"></article>
-<article id="v9"><header><h3><span class="num">טיפ 9</span>ההגרלה שאף אחד לא מדבר עליה (מצלם)</h3><button type="button" class="copy" data-n="9">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>ההגרלה שאף אחד לא מדבר עליה · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-17.12 (ה׳) 19:30. נכתב ב-6.12 לבקשת גיא, במקום "המענק". מבוסס על המדריך: בהגרלות ההמשך וההשלמה אין הגבלה על מספר היישובים.</div>
-<div class="lab">הפתיח</div><p class="hook">יש הגרלה של דירה בהנחה,
-שבה בוחרים כמה יישובים שרוצים. לא רק 3.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 9: הגרלות ההמשך וההשלמה.
-אחרי ההגרלה הגדולה, לפעמים נשארות דירות.
-והן חוזרות להגרלה נוספת.
-[על המסך: הגרלת המשך · הרשמה משלימה]
-מה שמיוחד בהן:
-אין הגבלה של 3 יישובים. נרשמים לכמה יישובים שרוצים.
-[על המסך: ✓ בלי הגבלה על מספר היישובים]
-והן פחות מפורסמות.
-פחות נרשמים, ולפעמים הסיכוי לזכות טוב יותר.
-לדוגמה: בהרשמה המשלימה בנובמבר היו 102 דירות.
-[על המסך: הרשמה משלימה 3.11–15.11.2026 · 102 דירות]
-אז לא עוקבים רק אחרי ההגרלה הגדולה.
-עוקבים גם אחרי הקטנות.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t9" aria-label="טקסט להעתקה">יש הגרלה של דירה בהנחה,
-שבה בוחרים כמה יישובים שרוצים. לא רק 3.
-
-טיפ מספר 9: הגרלות ההמשך וההשלמה.
-אחרי ההגרלה הגדולה, לפעמים נשארות דירות.
-והן חוזרות להגרלה נוספת.
-[על המסך: הגרלת המשך · הרשמה משלימה]
-מה שמיוחד בהן:
-אין הגבלה של 3 יישובים. נרשמים לכמה יישובים שרוצים.
-[על המסך: ✓ בלי הגבלה על מספר היישובים]
-והן פחות מפורסמות.
-פחות נרשמים, ולפעמים הסיכוי לזכות טוב יותר.
-לדוגמה: בהרשמה המשלימה בנובמבר היו 102 דירות.
-[על המסך: הרשמה משלימה 3.11–15.11.2026 · 102 דירות]
-אז לא עוקבים רק אחרי ההגרלה הגדולה.
-עוקבים גם אחרי הקטנות.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 9"><button type="button" data-n="9" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="9" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="9" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="9" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="9" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 9"></article>
-<article id="v10"><header><h3><span class="num">טיפ 10</span>מיתוס או אמת: 3 מיתוסים על דירה בהנחה (מדבר ואני מראה)</h3><button type="button" class="copy" data-n="10">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>3 מיתוסים על דירה בהנחה · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-35 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-ו׳ 18.12, 07:00. הוחלף ב-7.12 (הנושא הקודם כבר בטיפ 8). פורמט "מיתוס או אמת", שמביא הכי הרבה צפיות ותגובות אצל יועצים. כל העובדות מהמדריך.</div>
-<div class="lab">הפתיח</div><p class="hook">3 דברים שכולם בטוחים בהם על דירה בהנחה.
-ושלושתם לא נכונים.</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 10: מיתוס או אמת.
-מיתוס 1: אסור להשכיר את הדירה.
-לא נכון. אסור למכור אותה בתקופת ההתחייבות, אבל להשכיר מותר.
-[על המסך: ❌ מיתוס · להשכיר מותר · למכור אסור 5 שנים מטופס 4, או 7 שנים מההגרלה]
-מיתוס 2: יחידים לא יכולים להירשם.
-לא נכון. יחידים מגיל 35 זכאים.
-[על המסך: ❌ מיתוס · יחידים מגיל 35]
-מיתוס 3: מי שהייתה לו דירה, לא יכול להשתתף.
-לא תמיד. משפרי דיור נרשמים להגרלות ההמשך.
-הם מוכרים את הדירה הקיימת עד 12 חודשים אחרי טופס 4,
-והבנק מממן להם עד 70%.
-[על המסך: משפרי דיור · הגרלות המשך · מימון עד 70%]
-איזה מיתוס הפתיע אתכם? כתבו לי בתגובות.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t10" aria-label="טקסט להעתקה">3 דברים שכולם בטוחים בהם על דירה בהנחה.
-ושלושתם לא נכונים.
-
-טיפ מספר 10: מיתוס או אמת.
-מיתוס 1: אסור להשכיר את הדירה.
-לא נכון. אסור למכור אותה בתקופת ההתחייבות, אבל להשכיר מותר.
-[על המסך: ❌ מיתוס · להשכיר מותר · למכור אסור 5 שנים מטופס 4, או 7 שנים מההגרלה]
-מיתוס 2: יחידים לא יכולים להירשם.
-לא נכון. יחידים מגיל 35 זכאים.
-[על המסך: ❌ מיתוס · יחידים מגיל 35]
-מיתוס 3: מי שהייתה לו דירה, לא יכול להשתתף.
-לא תמיד. משפרי דיור נרשמים להגרלות ההמשך.
-הם מוכרים את הדירה הקיימת עד 12 חודשים אחרי טופס 4,
-והבנק מממן להם עד 70%.
-[על המסך: משפרי דיור · הגרלות המשך · מימון עד 70%]
-איזה מיתוס הפתיע אתכם? כתבו לי בתגובות.
-חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 10"><button type="button" data-n="10" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="10" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="10" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="10" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="10" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 10"></article>
-<article id="v11"><header><h3><span class="num">סרטון מיוחד 1</span>3 דברים שאף אחד לא אומר (מצלם)</h3><button type="button" class="copy" data-n="11">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>3 דברים שאף אחד לא אומר לכם · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. כ-40 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-ג׳ 8.12, 19:30. הסרטון השבועי המיוחד. עודכן ב-7.12: במקום ה-7% (שכבר נמצא בטיפ 6) נכנסה ההצמדה למדד. כל העובדות מהמדריך.</div>
-<div class="lab">הפתיח</div><p class="hook">נרשמים לדירה בהנחה?
-3 דברים שיכולים לעלות לכם הרבה כסף,
-ואף אחד לא אומר לכם אותם.</p>
-<div class="lab">התסריט</div><p class="body">דבר ראשון: המחיר באתר הוא לפני מע״מ.
-מוסיפים עליו 18%.
-[על המסך: המחיר באתר + 18% מע״מ]
-דבר שני: המחיר צמוד למדד תשומות הבנייה,
-וההצמדה רצה עד המסירה.
-[על המסך: הצמדה למדד · עד המסירה]
-דבר שלישי: בזמן ההמתנה, לא לוקחים הלוואות.
-כל הלוואה מקטינה את המשכנתא שתקבלו.
-[על המסך: הלוואה חדשה = פחות משכנתא]
-מי שיודע את זה מראש, מגיע מוכן.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t11" aria-label="טקסט להעתקה">נרשמים לדירה בהנחה?
+<header class="top"><h1>המשימות שלי: הכול במקום אחד</h1><p>מה עולה כל יום, מה לצלם (עם תסריט מוכן להעתקה), ומה מחכה לך. עודכן 7.12.2026.</p></header>
+<nav role="tablist">
+<button role="tab" data-tab="today" aria-selected="true">היום</button>
+<button role="tab" data-tab="cal" aria-selected="false">לוח תוכן</button>
+<button role="tab" data-tab="film" aria-selected="false">לצלם<span class="n" id="nFilm"></span></button>
+<button role="tab" data-tab="tasks" aria-selected="false">משימות</button>
+</nav>
+<main>
+<section data-panel="today"><div id="todayBox"></div><div class="box rules"><h3>כללים קבועים</h3><ul><li>לא מפרסמים בשבת. ביום שישי עולים ב-07:00.</li><li>כל סרטון עולה לכל הרשתות באותה שעה: אינסטגרם, פייסבוק עסקי ופרטי, טיקטוק, יוטיוב, סטטוס וסטוריז. אני מעלה, אתה רק מאשר.</li><li>צילמת? שים בתיקייה &quot;סרטונים שצילמתי&quot; בדרייב, וכתוב לי.</li></ul></div></section>
+<section data-panel="cal" hidden><h2>מה עולה כל יום</h2><div class="day" data-date="2026-12-06"><div class="dh">א׳ 6.12</div><div class="row posted" data-f="s-dira-1"><span class="tm">16:00</span><span class="tt"><b>טיפ 1</b> אישור זכאות</span><span class="st">✓ עלה</span><a class="go" href="#s-dira-1" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-07"><div class="dh">ב׳ 7.12</div><div class="row posted" data-f="s-dira-2"><span class="tm">16:00</span><span class="tt"><b>טיפ 2</b> מי בכלל זכאי</span><span class="st">✓ עלה</span><a class="go" href="#s-dira-2" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-08"><div class="dh">ג׳ 8.12</div><div class="row film" data-f="s-dira-11"><span class="tm">16:00</span><span class="tt"><b>סרטון מיוחד 1</b> 3 דברים שאף אחד לא אומר לכם<small>לצלם עד ב׳ 7.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-11" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-09"><div class="dh">ד׳ 9.12</div><div class="row ready" data-f="s-dira-3"><span class="tm">16:00</span><span class="tt"><b>טיפ 3</b> עדיפות לבני המקום</span><span class="st">מוכן · אני מעלה</span><a class="go" href="#s-dira-3" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-10"><div class="dh">ה׳ 10.12</div><div class="row ready" data-f="s-dira-4"><span class="tm">16:00</span><span class="tt"><b>טיפ 4</b> משרתי מילואים</span><span class="st">מוכן · אני מעלה</span><a class="go" href="#s-dira-4" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-11"><div class="dh">ו׳ 11.12</div><div class="row ready" data-f="s-dira-5"><span class="tm">07:00</span><span class="tt"><b>טיפ 5</b> איך נרשמים להגרלה</span><span class="st">מוכן · אני מעלה</span><a class="go" href="#s-dira-5" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-12"><div class="dh">ש׳ 12.12</div><div class="row ready" ><span class="tm">20:00</span><span class="tt"><b>קרוסלה</b> מה עושים כבר עכשיו? (12 שקפים, במוצאי שבת)</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-13"><div class="dh">א׳ 13.12</div><div class="row ready" ><span class="tm">08:00</span><span class="tt"><b>השקה</b> המחשבון והמדריך המעודכן עולים לאוויר (אני מעלה ובודק)</span><span class="st">מוכן · אני מעלה</span></div><div class="row ready" data-f="s-dira-6"><span class="tm">16:00</span><span class="tt"><b>טיפ 6</b> כמה הון עצמי באמת צריך</span><span class="st">מוכן · אני מעלה</span><a class="go" href="#s-dira-6" data-tab="film">לתסריט</a></div><div class="row film" data-f="s-dira-14"><span class="tm">19:30</span><span class="tt"><b>סרטון מיוחד 3</b> המלכודת של הזוכים + המחשבון<small>לצלם עד ו׳ 11.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-14" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-14"><div class="dh">ב׳ 14.12</div><div class="row ready" data-f="s-dira-7"><span class="tm">16:00</span><span class="tt"><b>טיפ 7</b> איך בוחרים 3 יישובים</span><span class="st">מוכן · אני מעלה</span><a class="go" href="#s-dira-7" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-15"><div class="dh">ג׳ 15.12</div><div class="row film" data-f="s-dira-12"><span class="tm">16:00</span><span class="tt"><b>סרטון מיוחד 2</b> 45 דקות לבחור דירה<small>לצלם עד ש׳ 12.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-12" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-16"><div class="dh">ד׳ 16.12</div><div class="row film" data-f="s-dira-8"><span class="tm">16:00</span><span class="tt"><b>טיפ 8</b> המחשבון: שמאות מול חוזה<small>לצלם עד א׳ 13.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-8" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-17"><div class="dh">ה׳ 17.12</div><div class="row film" data-f="s-dira-9"><span class="tm">16:00</span><span class="tt"><b>טיפ 9</b> הגרלות המשך והשלמה<small>לצלם עד ב׳ 14.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-9" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-18"><div class="dh">ו׳ 18.12</div><div class="row film" data-f="s-dira-10"><span class="tm">07:00</span><span class="tt"><b>טיפ 10</b> מיתוס או אמת: 3 מיתוסים<small>לצלם עד ג׳ 15.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-10" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-20"><div class="dh">א׳ 20.12</div><div class="row write" ><span class="tm">16:00</span><span class="tt"><b>טיפ 11</b> אישור עקרוני לפני יום הבחירה</span><span class="st">✏️ אני כותב</span></div></div><div class="day" data-date="2026-12-21"><div class="dh">ב׳ 21.12</div><div class="row film" data-f="s-dira-13"><span class="tm">16:00</span><span class="tt"><b>טיפ 12</b> מחשבים לכם: חוזה מעל 2,100,000<small>לצלם עד ו׳ 18.12</small></span><span class="st">🎥 לצלם</span><a class="go" href="#s-dira-13" data-tab="film">לתסריט</a></div></div><div class="day" data-date="2026-12-22"><div class="dh">ג׳ 22.12</div><div class="row write" ><span class="tm">16:00</span><span class="tt"><b>סרטון מצולם</b> זכיתם? מה עושים ב-72 השעות הראשונות</span><span class="st">✏️ אני כותב</span></div></div><div class="day" data-date="2026-12-23"><div class="dh">ד׳ 23.12</div><div class="row write" ><span class="tm">16:00</span><span class="tt"><b>טיפ 13</b> לא זכיתם? מה עושים עכשיו</span><span class="st">✏️ אני כותב</span></div></div><div class="day" data-date="2026-12-24"><div class="dh">ה׳ 24.12</div><div class="row ready" ><span class="tm">16:00</span><span class="tt"><b>טיפ 14</b> מתחרטים על זכייה? 72 שעות</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-25"><div class="dh">ו׳ 25.12</div><div class="row ready" ><span class="tm">07:00</span><span class="tt"><b>טיפ 15</b> 20% מהכיס תוך 45 יום</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-27"><div class="dh">א׳ 27.12</div><div class="row ready" ><span class="tm">16:00</span><span class="tt"><b>טיפ 16</b> מה לא כלול בדירה</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-28"><div class="dh">ב׳ 28.12</div><div class="row ready" ><span class="tm">16:00</span><span class="tt"><b>טיפ 17</b> הקבלן מאחר? מגיע לכם פיצוי</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-29"><div class="dh">ג׳ 29.12</div><div class="row write" ><span class="tm">16:00</span><span class="tt"><b>סרטון מצולם</b> שאלתם, עניתי</span><span class="st">✏️ אני כותב</span></div></div><div class="day" data-date="2026-12-30"><div class="dh">ד׳ 30.12</div><div class="row ready" ><span class="tm">16:00</span><span class="tt"><b>טיפ 18</b> מתי מותר למכור</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2026-12-31"><div class="dh">ה׳ 31.12</div><div class="row ready" ><span class="tm">16:00</span><span class="tt"><b>טיפ 19</b> 5 טעויות שעולות הכי ביוקר (קרוסלה)</span><span class="st">מוכן · אני מעלה</span></div></div><div class="day" data-date="2027-01-01"><div class="dh">ו׳ 1.1</div><div class="row ready" ><span class="tm">07:00</span><span class="tt"><b>טיפ 20</b> שאלו אותי הכול (סטורי)</span><span class="st">מוכן · אני מעלה</span></div></div></section>
+<section data-panel="film" hidden><h2>לצלם, לפי הסדר</h2><p class="note">לוחצים "העתק לטלפרומפטר" ומדביקים באפליקציה: מועתק רק מה שאומרים, בלי ההוראות. צילמת? מסמנים "צילמתי", שמים בתיקייה "סרטונים שצילמתי" בדרייב, וכותבים לי.</p><article class="scr" id="s-dira-11">
+  <header><span class="lbl">סרטון מיוחד 1</span><h3>3 דברים שאף אחד לא אומר (מצלם)</h3><span class="when">עולה ג׳ 8.12 16:00 · <b>לצלם עד ב׳ 7.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> 3 דברים שאף אחד לא אומר לכם · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. כ-40 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="נרשמים לדירה בהנחה?
 3 דברים שיכולים לעלות לכם הרבה כסף,
 ואף אחד לא אומר לכם אותם.
 
 דבר ראשון: המחיר באתר הוא לפני מע״מ.
 מוסיפים עליו 18%.
-[על המסך: המחיר באתר + 18% מע״מ]
 דבר שני: המחיר צמוד למדד תשומות הבנייה,
 וההצמדה רצה עד המסירה.
-[על המסך: הצמדה למדד · עד המסירה]
 דבר שלישי: בזמן ההמתנה, לא לוקחים הלוואות.
 כל הלוואה מקטינה את המשכנתא שתקבלו.
-[על המסך: הלוואה חדשה = פחות משכנתא]
 מי שיודע את זה מראש, מגיע מוכן.
+
 חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
 עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס סרטון מיוחד 1"><button type="button" data-n="11" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="11" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="11" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="11" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="11" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 11"></article>
-<article id="v12"><header><h3><span class="num">סרטון מיוחד 2</span>45 דקות לבחור דירה (מצלם)</h3><button type="button" class="copy" data-n="12">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>45 דקות לבחור דירה · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. כ-40 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-ג׳ 15.12, 19:30. הסרטון השבועי המיוחד: מה קורה ביום בחירת הדירה.</div>
-<div class="lab">הפתיח</div><p class="hook">יש לכם 45 דקות
-לבחור את הדירה שתגורו בה שנים.</p>
-<div class="lab">התסריט</div><p class="body">ככה זה ביום הבחירה, אחרי שזכיתם.
-ומי שמגיע לא מוכן,
-יכול לבחור דירה שהוא לא יכול לממן.
-אז הנה מה שעושים לפני:
-מביאים אישור עקרוני, מכמה בנקים.
-יודעים עד איזה מחיר אפשר להגיע.
-ולומדים מראש את תוכניות הדירות באתר.
-ככה, ב-45 הדקות האלה, בוחרים בראש שקט.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-11"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>נרשמים לדירה בהנחה?<br>3 דברים שיכולים לעלות לכם הרבה כסף,<br>ואף אחד לא אומר לכם אותם.</p><b>תסריט</b><p>דבר ראשון: המחיר באתר הוא לפני מע״מ.<br>מוסיפים עליו 18%.<br><span class="cue">[על המסך: המחיר באתר + 18% מע״מ]</span><br>דבר שני: המחיר צמוד למדד תשומות הבנייה,<br>וההצמדה רצה עד המסירה.<br><span class="cue">[על המסך: הצמדה למדד · עד המסירה]</span><br>דבר שלישי: בזמן ההמתנה, לא לוקחים הלוואות.<br>כל הלוואה מקטינה את המשכנתא שתקבלו.<br><span class="cue">[על המסך: הלוואה חדשה = פחות משכנתא]</span><br>מי שיודע את זה מראש, מגיע מוכן.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-14">
+  <header><span class="lbl">סרטון מיוחד 3</span><h3>המלכודת של הזוכים + המחשבון (מצלם + הקלטת מסך)</h3><span class="when">עולה א׳ 13.12 19:30 · <b>לצלם עד ו׳ 11.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> המלכודת שאף אחד לא מספר לכם · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי, בחוץ או באוטו, באנרגיה גבוהה כמו בסרטון ששלחת. טלפון בגובה העיניים. בחלק של המחשבון אתה עובר לעיגול בפינה, ואני מראה הקלטת מסך של המחשבון האמיתי. מה שבסוגריים [כך] יופיע על המסך, לא אומרים אותו. כ-45 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="כ-5,000 דירות בהנחה בהגרלה הקרובה.
+ויש מלכודת,
+שכמעט אף אחד לא מספר לכם עליה.
+
+זוכים בהגרלה. מגיעים לבחור דירה.
+ורק אז מגלים:
+הבנק לא מאשר מספיק משכנתא,
+או שחסר הון עצמי.
+ובסוף מוותרים על הדירה.
+אז בודקים לפני שנרשמים. לא אחרי.
+והנה הסוד של דירה בהנחה:
+הבנק מממן לפי השווי בשוק,
+ולא לפי המחיר שאתם משלמים.
+לדוגמה: משלמים מיליון וחצי,
+והדירה שווה בשוק 2 מיליון.
+אז צריך להביא מהכיס הרבה פחות.
+בניתי מחשבון שעושה את כל זה בדקה.
+כותבים כמה הדירה עולה,
+והוא מחשב כמה היא שווה,
+כמה משכנתא תקבלו,
+וכמה כסף צריך להכין.
+חינם, ובלי להירשם.
+
+הקישור למחשבון בביו.
+שלחו את הסרטון למי שמתכנן להירשם.
 עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t12" aria-label="טקסט להעתקה">יש לכם 45 דקות
+
+— שורת הסיום, פעם שנייה —
+הקישור למחשבון בתיאור.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-14"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>כ-5,000 דירות בהנחה בהגרלה הקרובה.<br>ויש מלכודת,<br>שכמעט אף אחד לא מספר לכם עליה.</p><b>תסריט</b><p>זוכים בהגרלה. מגיעים לבחור דירה.<br><span class="cue">[על המסך: 🏆 זכיתם!]</span><br>ורק אז מגלים:<br>הבנק לא מאשר מספיק משכנתא,<br>או שחסר הון עצמי.<br><span class="cue">[על המסך: ❌ חסר הון עצמי · ❌ הבנק לא מאשר]</span><br>ובסוף מוותרים על הדירה.<br><span class="cue">[על המסך: 💔 ויתור על הזכייה]</span><br>אז בודקים לפני שנרשמים. לא אחרי.<br>והנה הסוד של דירה בהנחה:<br>הבנק מממן לפי השווי בשוק,<br>ולא לפי המחיר שאתם משלמים.<br><span class="cue">[על המסך: ✓ לפי השווי בשוק · ✗ לא לפי המחיר]</span><br>לדוגמה: משלמים מיליון וחצי,<br>והדירה שווה בשוק 2 מיליון.<br><span class="cue">[על המסך: משלמים 1,500,000 ₪ · שווה 2,000,000 ₪ · ההנחה: 500,000 ₪ · דוגמה להמחשה]</span><br>אז צריך להביא מהכיס הרבה פחות.<br><span class="cue">[על המסך: משכנתא 1,395,000 ₪ · מהכיס 105,000 ₪ + הוצאות נלוות]</span><br>בניתי מחשבון שעושה את כל זה בדקה.<br><span class="cue">[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]</span><br>כותבים כמה הדירה עולה,<br>והוא מחשב כמה היא שווה,<br>כמה משכנתא תקבלו,<br>וכמה כסף צריך להכין.<br>חינם, ובלי להירשם.</p><b>סיום</b><p>הקישור למחשבון בביו.<br><span class="cue">(רק את המשפט הזה אומרים פעם נוספת: הקישור למחשבון בתיאור.)</span><br>שלחו את הסרטון למי שמתכנן להירשם.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br><span class="cue">שורת הסיום פעם שנייה: הקישור למחשבון בתיאור.</span></p></div></details>
+</article><article class="scr" id="s-dira-12">
+  <header><span class="lbl">סרטון מיוחד 2</span><h3>45 דקות לבחור דירה (מצלם)</h3><span class="when">עולה ג׳ 15.12 16:00 · <b>לצלם עד ש׳ 12.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> 45 דקות לבחור דירה · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. כ-40 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="יש לכם 45 דקות
 לבחור את הדירה שתגורו בה שנים.
 
 ככה זה ביום הבחירה, אחרי שזכיתם.
@@ -539,148 +134,502 @@ textarea{width:100%;min-height:180px;font:16px var(--font);direction:rtl}
 יודעים עד איזה מחיר אפשר להגיע.
 ולומדים מראש את תוכניות הדירות באתר.
 ככה, ב-45 הדקות האלה, בוחרים בראש שקט.
+
 חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
 עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס סרטון מיוחד 2"><button type="button" data-n="12" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="12" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="12" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="12" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="12" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 12"></article>
-<article id="v14"><header><h3><span class="num">סרטון מיוחד 3</span>המלכודת של הזוכים + המחשבון (מצלם + הקלטת מסך)</h3><button type="button" class="copy" data-n="14">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>המלכודת שאף אחד לא מספר לכם · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎥 פורמט: מצלם את עצמי, בחוץ או באוטו, באנרגיה גבוהה כמו בסרטון ששלחת. טלפון בגובה העיניים. בחלק של המחשבון אתה עובר לעיגול בפינה, ואני מראה הקלטת מסך של המחשבון האמיתי. מה שבסוגריים [כך] יופיע על המסך, לא אומרים אותו. כ-45 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>סרטון ההשקה של המחשבון, עולה א׳ 13.12 ב-19:30 (טיפ 6 נשאר ב-16:00), אחרי שהמחשבון עולה לאוויר בבוקר. מבנה "המלכודת" (כמו הסרטון של היועץ ששלחת) אבל לכולם, לא רק למילואים, ועם פתרון: לבדוק לפני שנרשמים. הוא אומר "אל תבזבזו כסף על תכנון עכשיו". אנחנו אומרים ההפך, ומראים איך בודקים בדקה. נבדק במחשבון: משלמים 1,500,000, אומדן שווי 2,000,000, משכנתא 1,395,000, הון עצמי 105,000.</div>
-<div class="lab">הפתיח</div><p class="hook">כ-5,000 דירות בהנחה בהגרלה הקרובה.
-ויש מלכודת,
-שכמעט אף אחד לא מספר לכם עליה.</p>
-<div class="lab">התסריט</div><p class="body">זוכים בהגרלה. מגיעים לבחור דירה.
-[על המסך: 🏆 זכיתם!]
-ורק אז מגלים:
-הבנק לא מאשר מספיק משכנתא,
-או שחסר הון עצמי.
-[על המסך: ❌ חסר הון עצמי · ❌ הבנק לא מאשר]
-ובסוף מוותרים על הדירה.
-[על המסך: 💔 ויתור על הזכייה]
-אז בודקים לפני שנרשמים. לא אחרי.
-והנה הסוד של דירה בהנחה:
-הבנק מממן לפי השווי בשוק,
-ולא לפי המחיר שאתם משלמים.
-[על המסך: ✓ לפי השווי בשוק · ✗ לא לפי המחיר]
-לדוגמה: משלמים מיליון וחצי,
-והדירה שווה בשוק 2 מיליון.
-[על המסך: משלמים 1,500,000 ₪ · שווה 2,000,000 ₪ · ההנחה: 500,000 ₪ · דוגמה להמחשה]
-אז צריך להביא מהכיס הרבה פחות.
-[על המסך: משכנתא 1,395,000 ₪ · מהכיס 105,000 ₪ + הוצאות נלוות]
-בניתי מחשבון שעושה את כל זה בדקה.
-[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]
-כותבים כמה הדירה עולה,
-והוא מחשב כמה היא שווה,
-כמה משכנתא תקבלו,
-וכמה כסף צריך להכין.
-חינם, ובלי להירשם.</p>
-<div class="lab">סיום</div><p class="body end">הקישור למחשבון בביו.
-(רק את המשפט הזה אומרים פעם נוספת: הקישור למחשבון בתיאור.)
-שלחו את הסרטון למי שמתכנן להירשם.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.</p>
-<textarea hidden id="t14" aria-label="טקסט להעתקה">כ-5,000 דירות בהנחה בהגרלה הקרובה.
-ויש מלכודת,
-שכמעט אף אחד לא מספר לכם עליה.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-12"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>יש לכם 45 דקות<br>לבחור את הדירה שתגורו בה שנים.</p><b>תסריט</b><p>ככה זה ביום הבחירה, אחרי שזכיתם.<br>ומי שמגיע לא מוכן,<br>יכול לבחור דירה שהוא לא יכול לממן.<br>אז הנה מה שעושים לפני:<br>מביאים אישור עקרוני, מכמה בנקים.<br>יודעים עד איזה מחיר אפשר להגיע.<br>ולומדים מראש את תוכניות הדירות באתר.<br>ככה, ב-45 הדקות האלה, בוחרים בראש שקט.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-8">
+  <header><span class="lbl">טיפ 8</span><h3>המחשבון שלי: כמה משכנתא תקבלו בדירה בהנחה (מצלם + הקלטת מסך)</h3><span class="when">עולה ד׳ 16.12 16:00 · <b>לצלם עד א׳ 13.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> כמה משכנתא תקבלו בדירה בהנחה? המחשבון · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמך (פתיח והסבר), ובאמצע אני מראה הקלטת מסך של המחשבון שלך עם הדוגמה, ואתה בעיגול קטן בפינה. מה שבסוגריים [כך] יופיע על המסך ולא אומרים אותו. כ-50 שניות. בסוף מצלמים 2 גרסאות של השורה האחרונה.</p>
+  <div class="btns"><button type="button" class="copy" data-c="דירה ב-1,800,000 ₪.
+משכנתא של 1,575,000 ₪.
+איך הבנק מממן כמעט 90% מהמחיר?
 
-זוכים בהגרלה. מגיעים לבחור דירה.
-[על המסך: 🏆 זכיתם!]
-ורק אז מגלים:
-הבנק לא מאשר מספיק משכנתא,
-או שחסר הון עצמי.
-[על המסך: ❌ חסר הון עצמי · ❌ הבנק לא מאשר]
-ובסוף מוותרים על הדירה.
-[על המסך: 💔 ויתור על הזכייה]
-אז בודקים לפני שנרשמים. לא אחרי.
-והנה הסוד של דירה בהנחה:
-הבנק מממן לפי השווי בשוק,
-ולא לפי המחיר שאתם משלמים.
-[על המסך: ✓ לפי השווי בשוק · ✗ לא לפי המחיר]
-לדוגמה: משלמים מיליון וחצי,
-והדירה שווה בשוק 2 מיליון.
-[על המסך: משלמים 1,500,000 ₪ · שווה 2,000,000 ₪ · ההנחה: 500,000 ₪ · דוגמה להמחשה]
-אז צריך להביא מהכיס הרבה פחות.
-[על המסך: משכנתא 1,395,000 ₪ · מהכיס 105,000 ₪ + הוצאות נלוות]
-בניתי מחשבון שעושה את כל זה בדקה.
-[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]
-כותבים כמה הדירה עולה,
-והוא מחשב כמה היא שווה,
-כמה משכנתא תקבלו,
-וכמה כסף צריך להכין.
-חינם, ובלי להירשם.
-הקישור למחשבון בביו.
-(רק את המשפט הזה אומרים פעם נוספת: הקישור למחשבון בתיאור.)
-שלחו את הסרטון למי שמתכנן להירשם.
-עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס סרטון מיוחד 3"><button type="button" data-n="14" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="14" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="14" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="14" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="14" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 14"></article>
-<article id="v13"><header><h3><span class="num">טיפ 12</span>מחשבים לכם: חוזה מעל 2,100,000 (מדבר ואני מראה)</h3><button type="button" class="copy" data-n="13">העתק לטלפרומפטר</button></header>
-<div class="screen"><span>כותרת קבועה על המסך (כל הסרטון)</span>מחשבים לכם: חוזה מעל 2,100,000 · מחיר למשתכן (דירה בהנחה)</div>
-<div class="fmt"><span>איך מצלמים</span>🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-35 שניות.</div><div class="fmt why"><span>למה זה עוצר גלילה</span>עולה ב-ב׳ 21.12, 19:30. מחליף את "לא לוקחים הלוואה" (כבר בסרטון המיוחד 1). פורמט "מחשבים לכם": מזמין תגובות עם מספרים, ואתה עונה בסרטון (האלגוריתם מקדם תשובות בווידאו). נבדק במחשבון: 2,300,000 / 2,500,000 ← 1,725,000.</div>
-<div class="lab">הפתיח</div><p class="hook">הדירה עולה 2,300,000 ₪.
-השמאי אומר שהיא שווה 2,500,000.
-כמה משכנתא תקבלו?</p>
-<div class="lab">התסריט</div><p class="body">טיפ מספר 12: מחשבים לכם.
-כשהמחיר בחוזה מעל 2,100,000 ₪, הכלל משתנה.
-הבנק מממן לפי הנמוך: החוזה או השמאות.
-[על המסך: חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]
-כאן הנמוך הוא החוזה: 2,300,000.
-75% ממנו: משכנתא של 1,725,000 ₪.
-[על המסך: 75% × 2,300,000 = 1,725,000 ₪]
-וההון העצמי שצריך: 575,000 ₪.
-[על המסך: הון עצמי 575,000 ₪]
-רוצים שאחשב גם לכם?
-כתבו בתגובות מחיר ושמאות, ואני אענה לכם בסרטון.</p>
-<div class="lab">סיום</div><p class="body end">חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+טיפ מספר 8: כמה משכנתא באמת תקבלו.
+בדירה רגילה, הבנק מממן לפי הנמוך: המחיר בחוזה או השמאות.
+בדירה בהנחה זה שונה.
+הבנק מממן לפי השמאות. כלומר, לפי כמה הדירה באמת שווה.
+אבל יש תקרה: השמאות נחשבת עד 2,100,000 ₪.
+ואת כל החישוב הזה, לא צריך לעשות לבד.
+בניתי מחשבון. בואו נראה דוגמה.
+מחיר בחוזה: 1,800,000. שמאות: 2,500,000.
+הכנסה נטו: 20,000 ₪. הון עצמי: 225,000.
+והתוצאה:
+הבנק מחשב לפי 2,100,000, כי זו התקרה.
+משכנתא של 1,575,000 ₪, 75% מהשווי.
+הון עצמי שצריך: 225,000 ₪.
+והחזר חודשי משוער: 7,875 ₪.
+שימו לב:
+הדירה עולה 1,800,000,
+והבנק מממן 1,575,000.
+כמעט 90% מימון. זה בדיוק היתרון של דירה בהנחה.
+
+גרסה 1 (אינסטגרם): רוצים את המחשבון? עקבו אחריי, ושלחו לי בהודעה פרטית את המילה &quot;מחשבון&quot;. הקישור יגיע אליכם מיד.
+גרסה 2 (פייסבוק, טיקטוק ויוטיוב): רוצים את המחשבון? הקישור בביו.
+חכו לסרטון הבא, ועקבו שלא תפספסו. בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-8"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>דירה ב-1,800,000 ₪.<br>משכנתא של 1,575,000 ₪.<br>איך הבנק מממן כמעט 90% מהמחיר?</p><b>תסריט</b><p>טיפ מספר 8: כמה משכנתא באמת תקבלו.<br>בדירה רגילה, הבנק מממן לפי הנמוך: המחיר בחוזה או השמאות.<br>בדירה בהנחה זה שונה.<br>הבנק מממן לפי השמאות. כלומר, לפי כמה הדירה באמת שווה.<br>אבל יש תקרה: השמאות נחשבת עד 2,100,000 ₪.<br><span class="cue">[על המסך: שמאות עד 2,100,000 ← לפי השמאות · שמאות מעל ← 2,100,000 · חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]</span><br>ואת כל החישוב הזה, לא צריך לעשות לבד.<br>בניתי מחשבון. בואו נראה דוגמה.<br><span class="cue">[על המסך: הקלטת מסך של המחשבון, אתה בעיגול בפינה]</span><br>מחיר בחוזה: 1,800,000. שמאות: 2,500,000.<br>הכנסה נטו: 20,000 ₪. הון עצמי: 225,000.<br><span class="cue">[על המסך: ממלאים את 4 השדות]</span><br>והתוצאה:<br>הבנק מחשב לפי 2,100,000, כי זו התקרה.<br>משכנתא של 1,575,000 ₪, 75% מהשווי.<br>הון עצמי שצריך: 225,000 ₪.<br>והחזר חודשי משוער: 7,875 ₪.<br><span class="cue">[על המסך: 2,100,000 · 1,575,000 · 225,000 · 7,875 ₪ · מודגשים אחד אחרי השני]</span><br>שימו לב:<br>הדירה עולה 1,800,000,<br>והבנק מממן 1,575,000.<br>כמעט 90% מימון. זה בדיוק היתרון של דירה בהנחה.</p><b>סיום</b><p>גרסה 1 (אינסטגרם): רוצים את המחשבון? עקבו אחריי, ושלחו לי בהודעה פרטית את המילה &quot;מחשבון&quot;. הקישור יגיע אליכם מיד.<br>גרסה 2 (פייסבוק, טיקטוק ויוטיוב): רוצים את המחשבון? הקישור בביו.<br><span class="cue">[צלם את שתי הגרסאות, כל אחת בטייק נפרד. אני מכניס לכל רשת את הגרסה שלה]</span><br>חכו לסרטון הבא, ועקבו שלא תפספסו. בהצלחה.</p></div></details>
+</article><article class="scr" id="s-dira-9">
+  <header><span class="lbl">טיפ 9</span><h3>ההגרלה שאף אחד לא מדבר עליה (מצלם)</h3><span class="when">עולה ה׳ 17.12 16:00 · <b>לצלם עד ב׳ 14.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> ההגרלה שאף אחד לא מדבר עליה · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="יש הגרלה של דירה בהנחה,
+שבה בוחרים כמה יישובים שרוצים. לא רק 3.
+
+טיפ מספר 9: הגרלות ההמשך וההשלמה.
+אחרי ההגרלה הגדולה, לפעמים נשארות דירות.
+והן חוזרות להגרלה נוספת.
+מה שמיוחד בהן:
+אין הגבלה של 3 יישובים. נרשמים לכמה יישובים שרוצים.
+והן פחות מפורסמות.
+פחות נרשמים, ולפעמים הסיכוי לזכות טוב יותר.
+לדוגמה: בהרשמה המשלימה בנובמבר היו 102 דירות.
+אז לא עוקבים רק אחרי ההגרלה הגדולה.
+עוקבים גם אחרי הקטנות.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
 עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</p>
-<textarea hidden id="t13" aria-label="טקסט להעתקה">הדירה עולה 2,300,000 ₪.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-9"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>יש הגרלה של דירה בהנחה,<br>שבה בוחרים כמה יישובים שרוצים. לא רק 3.</p><b>תסריט</b><p>טיפ מספר 9: הגרלות ההמשך וההשלמה.<br>אחרי ההגרלה הגדולה, לפעמים נשארות דירות.<br>והן חוזרות להגרלה נוספת.<br><span class="cue">[על המסך: הגרלת המשך · הרשמה משלימה]</span><br>מה שמיוחד בהן:<br>אין הגבלה של 3 יישובים. נרשמים לכמה יישובים שרוצים.<br><span class="cue">[על המסך: ✓ בלי הגבלה על מספר היישובים]</span><br>והן פחות מפורסמות.<br>פחות נרשמים, ולפעמים הסיכוי לזכות טוב יותר.<br>לדוגמה: בהרשמה המשלימה בנובמבר היו 102 דירות.<br><span class="cue">[על המסך: הרשמה משלימה 3.11–15.11.2026 · 102 דירות]</span><br>אז לא עוקבים רק אחרי ההגרלה הגדולה.<br>עוקבים גם אחרי הקטנות.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-10">
+  <header><span class="lbl">טיפ 10</span><h3>מיתוס או אמת: 3 מיתוסים על דירה בהנחה (מדבר ואני מראה)</h3><span class="when">עולה ו׳ 18.12 07:00 · <b>לצלם עד ג׳ 15.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> 3 מיתוסים על דירה בהנחה · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-35 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="3 דברים שכולם בטוחים בהם על דירה בהנחה.
+ושלושתם לא נכונים.
+
+טיפ מספר 10: מיתוס או אמת.
+מיתוס 1: אסור להשכיר את הדירה.
+לא נכון. אסור למכור אותה בתקופת ההתחייבות, אבל להשכיר מותר.
+מיתוס 2: יחידים לא יכולים להירשם.
+לא נכון. יחידים מגיל 35 זכאים.
+מיתוס 3: מי שהייתה לו דירה, לא יכול להשתתף.
+לא תמיד. משפרי דיור נרשמים להגרלות ההמשך.
+הם מוכרים את הדירה הקיימת עד 12 חודשים אחרי טופס 4,
+והבנק מממן להם עד 70%.
+איזה מיתוס הפתיע אתכם? כתבו לי בתגובות.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-10"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>3 דברים שכולם בטוחים בהם על דירה בהנחה.<br>ושלושתם לא נכונים.</p><b>תסריט</b><p>טיפ מספר 10: מיתוס או אמת.<br>מיתוס 1: אסור להשכיר את הדירה.<br>לא נכון. אסור למכור אותה בתקופת ההתחייבות, אבל להשכיר מותר.<br><span class="cue">[על המסך: ❌ מיתוס · להשכיר מותר · למכור אסור 5 שנים מטופס 4, או 7 שנים מההגרלה]</span><br>מיתוס 2: יחידים לא יכולים להירשם.<br>לא נכון. יחידים מגיל 35 זכאים.<br><span class="cue">[על המסך: ❌ מיתוס · יחידים מגיל 35]</span><br>מיתוס 3: מי שהייתה לו דירה, לא יכול להשתתף.<br>לא תמיד. משפרי דיור נרשמים להגרלות ההמשך.<br>הם מוכרים את הדירה הקיימת עד 12 חודשים אחרי טופס 4,<br>והבנק מממן להם עד 70%.<br><span class="cue">[על המסך: משפרי דיור · הגרלות המשך · מימון עד 70%]</span><br>איזה מיתוס הפתיע אתכם? כתבו לי בתגובות.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-13">
+  <header><span class="lbl">טיפ 12</span><h3>מחשבים לכם: חוזה מעל 2,100,000 (מדבר ואני מראה)</h3><span class="when">עולה ב׳ 21.12 16:00 · <b>לצלם עד ו׳ 18.12</b></span></header>
+  <p class="meta"><b>על המסך:</b> מחשבים לכם: חוזה מעל 2,100,000 · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-35 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="הדירה עולה 2,300,000 ₪.
 השמאי אומר שהיא שווה 2,500,000.
 כמה משכנתא תקבלו?
 
 טיפ מספר 12: מחשבים לכם.
 כשהמחיר בחוזה מעל 2,100,000 ₪, הכלל משתנה.
 הבנק מממן לפי הנמוך: החוזה או השמאות.
-[על המסך: חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]
 כאן הנמוך הוא החוזה: 2,300,000.
 75% ממנו: משכנתא של 1,725,000 ₪.
-[על המסך: 75% × 2,300,000 = 1,725,000 ₪]
 וההון העצמי שצריך: 575,000 ₪.
-[על המסך: הון עצמי 575,000 ₪]
 רוצים שאחשב גם לכם?
 כתבו בתגובות מחיר ושמאות, ואני אענה לכם בסרטון.
+
 חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
 עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
-ובקרוב: המדריך המלא להגרלה.</textarea>
-<div class="lab">מה עושים עם התסריט?</div>
-<div class="st" role="group" aria-label="סטטוס טיפ 12"><button type="button" data-n="13" data-s="done" aria-pressed="false">✓ צולם</button><button type="button" data-n="13" data-s="bad" aria-pressed="false">לא טוב</button><button type="button" data-n="13" data-s="del" aria-pressed="false">למחוק</button><button type="button" data-n="13" data-s="edit" aria-pressed="false">לערוך: יותר מקצועי ומעניין</button></div>
-<input class="note" data-n="13" type="text" placeholder="הערה (לא חובה): מה לשנות?" aria-label="הערה לתסריט 13"></article>
-</div>
-</div>
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-13"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>הדירה עולה 2,300,000 ₪.<br>השמאי אומר שהיא שווה 2,500,000.<br>כמה משכנתא תקבלו?</p><b>תסריט</b><p>טיפ מספר 12: מחשבים לכם.<br>כשהמחיר בחוזה מעל 2,100,000 ₪, הכלל משתנה.<br>הבנק מממן לפי הנמוך: החוזה או השמאות.<br><span class="cue">[על המסך: חוזה מעל 2,100,000 ← הנמוך מבין החוזה לשמאות]</span><br>כאן הנמוך הוא החוזה: 2,300,000.<br>75% ממנו: משכנתא של 1,725,000 ₪.<br><span class="cue">[על המסך: 75% × 2,300,000 = 1,725,000 ₪]</span><br>וההון העצמי שצריך: 575,000 ₪.<br><span class="cue">[על המסך: הון עצמי 575,000 ₪]</span><br>רוצים שאחשב גם לכם?<br>כתבו בתגובות מחיר ושמאות, ואני אענה לכם בסרטון.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><h3 class="sub">מודעת מחזור: ההודעה מהבנק</h3><p class="note">אישרת ב-7.12. אחרי הצילום אני עורך ומכין מודעה.</p><article class="scr" id="s-mihzur-1">
+  <header><span class="lbl">מודעת וואטסאפ</span><h3>מחזור: ההודעה מהבנק (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> [פריים ראשון: התראת SMS ענקית על המסך: ״חויב בחשבונך 8,240 ₪ · משכנתא״ · להמחשה]</p>
+  <p class="meta">🎥 פורמט: במשרד או ברקע נקי ומואר, לא ברכב. טלפון אנכי בגובה העיניים, אור מחלון מולך. בשורה הראשונה מחזיק את הטלפון שלך ביד, מסתכל עליו, ״מקריא״ את ההודעה, ואז מרים עיניים ישר למצלמה. בלי ״היי״. בין שורה לשורה עוצר שנייה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. 2 טייקים מלאים.</p>
+  <div class="btns"><button type="button" class="copy" data-c="״חויב בחשבונך: 8,240 ₪. משכנתא.״
+ההודעה הזאת מגיעה אליכם כל חודש.
+ושמתם לב? היא רק עולה.
+
+אתם משלמים בזמן. אף פעם לא פספסתם.
+ובכל זאת, ההחזר עלה,
+החוב כמעט לא זז,
+ובסוף החודש אתם כבר במינוס.
+זה לא בגלל שעשיתם משהו לא בסדר.
+המשכנתא נבנתה לפני שנים, לתנאים של אז.
+ומאז, אף אחד לא נגע בה.
+בחודש שעבר ישבתי עם לקוחות בדיוק כאלה.
+אותו סכום. אותה תקופה.
+ההחזר ירד ב-724 ₪ כבר מההחזר הראשון.
+ובשנה השלישית? 1,991 ₪ פחות בחודש.
+בסך הכול: 488,001 ₪ פחות לבנק.
+ואם אצלכם זה לא משתלם?
+אני אגיד לכם את זה בפנים. בלי לעגל פינות.
+
+יש לכם משכנתא מעל 500,000 ₪?
+לחצו על הכפתור, ושלחו לי בוואטסאפ: ״בדיקה״.
+אני בודק בעצמי, ללא עלות וללא התחייבות.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-mihzur-1"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>״חויב בחשבונך: 8,240 ₪. משכנתא.״<br>ההודעה הזאת מגיעה אליכם כל חודש.<br>ושמתם לב? היא רק עולה.</p><b>תסריט</b><p>אתם משלמים בזמן. אף פעם לא פספסתם.<br>ובכל זאת, ההחזר עלה,<br>החוב כמעט לא זז,<br>ובסוף החודש אתם כבר במינוס.<br><span class="cue">[על המסך: ✕ ההחזר עלה · ✕ החוב לא זז · ✕ מינוס בסוף החודש]</span><br>זה לא בגלל שעשיתם משהו לא בסדר.<br>המשכנתא נבנתה לפני שנים, לתנאים של אז.<br>ומאז, אף אחד לא נגע בה.<br>בחודש שעבר ישבתי עם לקוחות בדיוק כאלה.<br>אותו סכום. אותה תקופה.<br>ההחזר ירד ב-724 ₪ כבר מההחזר הראשון.<br>ובשנה השלישית? 1,991 ₪ פחות בחודש.<br>בסך הכול: 488,001 ₪ פחות לבנק.<br><span class="cue">[על המסך: טבלת לפני ואחרי · מקרה אמיתי · לפי תחזית המדד והריבית ביום המחזור]</span><br>ואם אצלכם זה לא משתלם?<br>אני אגיד לכם את זה בפנים. בלי לעגל פינות.</p><b>סיום</b><p>יש לכם משכנתא מעל 500,000 ₪?<br>לחצו על הכפתור, ושלחו לי בוואטסאפ: ״בדיקה״.<br>אני בודק בעצמי, ללא עלות וללא התחייבות.<br>בהצלחה.</p></div></details>
+</article><h3 class="sub">8 סרטונים ויראליים לצמיחה (כ-30 שניות כל אחד) <small>לצלם עד ו׳ 11.12</small></h3><p class="note">להתחיל ב-1, 6 ו-7. את 8 (ריבית) בשתי גרסאות פתיחה.</p><article class="scr" id="s-viral-1">
+  <header><span class="lbl">ויראלי 1</span><h3>הרכב שעולה לכם דירה (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> הלוואה לרכב = 385,000 ₪ פחות משכנתא</p>
+  <p class="meta">🎥 מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים, אומר. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="הרכב החדש שלכם
+יכול לעלות לכם 385,000 ₪ מהמשכנתא.
+
+שימו לב איך הבנק מחשב.
+הוא בודק כמה נשאר לכם מהמשכורת,
+אחרי כל ההלוואות.
+בואו נראה: הלוואה לרכב של 2,000 ₪ בחודש.
+זה 385,000 ₪ פחות משכנתא.
+אז קונים דירה בשנה הקרובה?
+את הרכב קונים אחרי.
+
+יש לכם הלוואה? תכתבו לי בתגובות כמה,
+ואחשב לכם כמה משכנתא היא לוקחת.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-1"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>הרכב החדש שלכם<br>יכול לעלות לכם 385,000 ₪ מהמשכנתא.</p><b>תסריט</b><p>שימו לב איך הבנק מחשב.<br>הוא בודק כמה נשאר לכם מהמשכורת,<br>אחרי כל ההלוואות.<br>בואו נראה: הלוואה לרכב של 2,000 ₪ בחודש.<br><span class="cue">[על המסך: כל 520 ₪ החזר = 100,000 ₪ משכנתא ל-30 שנה]</span><br>זה 385,000 ₪ פחות משכנתא.<br><span class="cue">[על המסך: 2,000 ÷ 520 × 100,000 = 384,615 ₪]</span><br>אז קונים דירה בשנה הקרובה?<br>את הרכב קונים אחרי.</p><b>סיום</b><p>יש לכם הלוואה? תכתבו לי בתגובות כמה,<br>ואחשב לכם כמה משכנתא היא לוקחת.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-2">
+  <header><span class="lbl">ויראלי 2</span><h3>מיתוס: אי אפשר למחזר בגלל קנס (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> מיתוס או אמת: אי אפשר למחזר בגלל קנס?</p>
+  <p class="meta">🎥 מצלם את עצמי. בפתיח מחזיק את הטלפון קרוב, ובמילה 'מיתוס' מתרחק חצי צעד. מה שבסוגריים [כך] אני מוסיף על המסך. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="אמרו לכם שאי אפשר למחזר בגלל קנס?
+זה נכון רק לחלק מהמשכנתא.
+
+שימו לב.
+עמלה גדולה על פירעון מוקדם
+יכולה להיות בעיקר במסלול הקבועה.
+ובמסלול הפריים? אין עמלה כזאת בכלל.
+רק עמלת טיפול קטנה,
+ולהודיע לבנק 10 ימים מראש.
+כלומר, את חלק הפריים
+אפשר לבדוק כבר עכשיו.
+
+רוצים לדעת כמה פריים יש לכם?
+זה כתוב בדו״ח היתרות. הקישור בביו.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-2"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>אמרו לכם שאי אפשר למחזר בגלל קנס?<br>זה נכון רק לחלק מהמשכנתא.</p><b>תסריט</b><p>שימו לב.<br>עמלה גדולה על פירעון מוקדם<br>יכולה להיות בעיקר במסלול הקבועה.<br>ובמסלול הפריים? אין עמלה כזאת בכלל.<br><span class="cue">[על המסך: פריים · עמלת פירעון מוקדם (היוון): 0 ₪]</span><br>רק עמלת טיפול קטנה,<br>ולהודיע לבנק 10 ימים מראש.<br>כלומר, את חלק הפריים<br>אפשר לבדוק כבר עכשיו.</p><b>סיום</b><p>רוצים לדעת כמה פריים יש לכם?<br>זה כתוב בדו״ח היתרות. הקישור בביו.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-3">
+  <header><span class="lbl">ויראלי 3</span><h3>הכסף מההורים (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> כסף מההורים לדירה: מה הבנק יבקש</p>
+  <p class="meta">🎥 מצלם את עצמי. בספירה 1, 2, 3 מרים אצבעות. מה שבסוגריים [כך] אני מוסיף על המסך. כ-35 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="ההורים העבירו לכם 200,000 ₪ לדירה?
+הבנק ישאל מאיפה הם הגיעו.
+
+שימו לב.
+על כל שקל בהון העצמי,
+הבנק רוצה לדעת מאיפה הוא הגיע.
+אז הנה מה שכדאי להכין:
+1: העברה מהחשבון שלהם. לא מזומן.
+2: מכתב חתום שזו מתנה, ולא הלוואה.
+כי הלוואה, הבנק מוריד מההחזר שלכם.
+3: דף חשבון שלהם, שמראה את הכסף.
+מסדרים את זה לפני הבקשה, לא באמצע.
+
+תשמרו את הסרטון, ותשלחו להורים.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-3"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>ההורים העבירו לכם 200,000 ₪ לדירה?<br>הבנק ישאל מאיפה הם הגיעו.</p><b>תסריט</b><p>שימו לב.<br>על כל שקל בהון העצמי,<br>הבנק רוצה לדעת מאיפה הוא הגיע.<br>אז הנה מה שכדאי להכין:<br>1: העברה מהחשבון שלהם. לא מזומן.<br>2: מכתב חתום שזו מתנה, ולא הלוואה.<br>כי הלוואה, הבנק מוריד מההחזר שלכם.<br>3: דף חשבון שלהם, שמראה את הכסף.<br><span class="cue">[על המסך: ✓ העברה בנקאית · ✓ מכתב מתנה · ✓ דף חשבון]</span><br>מסדרים את זה לפני הבקשה, לא באמצע.</p><b>סיום</b><p>תשמרו את הסרטון, ותשלחו להורים.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-4">
+  <header><span class="lbl">ויראלי 4</span><h3>3 החודשים שהבנק בודק (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> 3 החודשים האחרונים בחשבון: מה הבנק מחפש</p>
+  <p class="meta">🎥 מצלם את עצמי. אפשר להחזיק ביד את הטלפון השני עם אפליקציית הבנק פתוחה (בלי פרטים אמיתיים על המסך). כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="לפני שאתם מבקשים משכנתא,
+תסתכלו על 3 החודשים האחרונים בחשבון.
+
+כי זה בדיוק מה שהבנק עושה.
+שימו לב לשני דברים:
+חריגה מהמסגרת,
+וחיוב שחזר, צ׳ק או הוראת קבע.
+כל אחד מהם יכול לפגוע בריבית שתקבלו,
+ואפילו בתשובה עצמה.
+אז 3 חודשים לפני הבקשה,
+מסדרים את החשבון.
+
+רוצים לדעת מה עוד הבנק בודק?
+תכתבו לי 'בודק' בתגובות.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-4"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>לפני שאתם מבקשים משכנתא,<br>תסתכלו על 3 החודשים האחרונים בחשבון.</p><b>תסריט</b><p>כי זה בדיוק מה שהבנק עושה.<br>שימו לב לשני דברים:<br>חריגה מהמסגרת,<br>וחיוב שחזר, צ׳ק או הוראת קבע.<br><span class="cue">[על המסך: ❌ חריגה ממסגרת · ❌ חיוב שחזר]</span><br>כל אחד מהם יכול לפגוע בריבית שתקבלו,<br>ואפילו בתשובה עצמה.<br>אז 3 חודשים לפני הבקשה,<br>מסדרים את החשבון.</p><b>סיום</b><p>רוצים לדעת מה עוד הבנק בודק?<br>תכתבו לי 'בודק' בתגובות.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-5">
+  <header><span class="lbl">ויראלי 5</span><h3>מי בחר לכם את ביטוח המשכנתא? (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> ביטוח משכנתא: הבנק מחייב, לא בוחר</p>
+  <p class="meta">🎥 מצלם את עצמי. טון רגוע, כמו חבר שמספר משהו. מה שבסוגריים [כך] אני מוסיף על המסך. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="אתם משלמים ביטוח משכנתא כל חודש?
+מי בחר לכם אותו?
+
+שימו לב, יש במשכנתא 2 ביטוחים:
+ביטוח חיים, וביטוח מבנה.
+הבנק מחייב שיהיו לכם.
+הוא לא מחייב לקנות אותם דרכו.
+אפשר להשוות בין חברות ביטוח,
+ואפשר גם להחליף באמצע הדרך.
+אז בדקו כמה אתם משלמים היום,
+ותשוו.
+
+ידעתם שמותר להחליף? תכתבו לי בתגובות.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-5"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>אתם משלמים ביטוח משכנתא כל חודש?<br>מי בחר לכם אותו?</p><b>תסריט</b><p>שימו לב, יש במשכנתא 2 ביטוחים:<br>ביטוח חיים, וביטוח מבנה.<br><span class="cue">[על המסך: ביטוח חיים · ביטוח מבנה]</span><br>הבנק מחייב שיהיו לכם.<br>הוא לא מחייב לקנות אותם דרכו.<br>אפשר להשוות בין חברות ביטוח,<br>ואפשר גם להחליף באמצע הדרך.<br>אז בדקו כמה אתם משלמים היום,<br>ותשוו.</p><b>סיום</b><p>ידעתם שמותר להחליף? תכתבו לי בתגובות.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-6">
+  <header><span class="lbl">ויראלי 6</span><h3>משלמים שכירות? כבר יש לכם משכנתא (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> 5,200 ₪ שכירות = ההחזר על משכנתא של 1,000,000 ₪</p>
+  <p class="meta">🎥 מצלם את עצמי. המשפט השני של הפתיח לאט, עם הפסקה לפני 'רק לא שלכם'. מה שבסוגריים [כך] אני מוסיף על המסך. כ-35 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="משלמים 5,200 ₪ שכירות?
+אתם כבר משלמים משכנתא. רק לא שלכם.
+
+בואו נראה.
+5,200 ₪ בחודש,
+זה ההחזר על משכנתא של 1,000,000 ₪ ל-30 שנה.
+אז מה עוצר אתכם? ההון העצמי.
+הבנק מממן עד 75% מהדירה.
+לדירה של 1,333,333 ₪, צריך 333,333 ₪ משלכם.
+שימו לב, זה עוד לפני הוצאות נלוות.
+השאלה היא לא אם אתם יכולים לשלם.
+השאלה היא כמה חסר לכם.
+
+כמה אתם משלמים שכירות? תכתבו לי בתגובות,
+ואגיד לכם איזו משכנתא זה.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-6"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>משלמים 5,200 ₪ שכירות?<br>אתם כבר משלמים משכנתא. רק לא שלכם.</p><b>תסריט</b><p>בואו נראה.<br>5,200 ₪ בחודש,<br>זה ההחזר על משכנתא של 1,000,000 ₪ ל-30 שנה.<br><span class="cue">[על המסך: 1,000,000 ₪ · 30 שנה · 5,200 ₪ בחודש]</span><br>אז מה עוצר אתכם? ההון העצמי.<br>הבנק מממן עד 75% מהדירה.<br>לדירה של 1,333,333 ₪, צריך 333,333 ₪ משלכם.<br><span class="cue">[על המסך: דירה 1,333,333 ₪ · משכנתא 75% · הון עצמי 333,333 ₪]</span><br>שימו לב, זה עוד לפני הוצאות נלוות.<br>השאלה היא לא אם אתם יכולים לשלם.<br>השאלה היא כמה חסר לכם.</p><b>סיום</b><p>כמה אתם משלמים שכירות? תכתבו לי בתגובות,<br>ואגיד לכם איזו משכנתא זה.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-7">
+  <header><span class="lbl">ויראלי 7</span><h3>כתבו לי סכום, אגיד לכם החזר (סרטון שמייצר תגובות)</h3></header>
+  <p class="meta"><b>על המסך:</b> כתבו סכום משכנתא, אגיד לכם כמה תשלמו בחודש</p>
+  <p class="meta">🎥 מצלם את עצמי. קצר מאוד, 15 שניות. אחרי שעולות תגובות: סרטון תשובה לכל תגובה טובה, לפי התבנית: 'כתבתם [סכום]? בואו נראה: [סכום ÷ 100,000 × 520] ₪ בחודש ל-30 שנה. ובשביל זה הבנק ירצה לראות הכנסה של לפחות [החזר ÷ 0.4] ₪ נטו.' אני מחשב לך את המספרים לכל תגובה.</p>
+  <div class="btns"><button type="button" class="copy" data-c="תכתבו לי בתגובות סכום משכנתא.
+אני אגיד לכם כמה תשלמו בחודש.
+
+בלי טפסים ובלי פרטים. רק סכום.
+ורוצים יותר?
+תוסיפו כמה אתם מרוויחים,
+ואגיד לכם אם זה עובר בבנק.
+אני עונה לכל תגובה בסרטון.
+
+עקבו, כדי לראות את התשובה שלכם.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-7"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>תכתבו לי בתגובות סכום משכנתא.<br>אני אגיד לכם כמה תשלמו בחודש.</p><b>תסריט</b><p>בלי טפסים ובלי פרטים. רק סכום.<br>ורוצים יותר?<br>תוסיפו כמה אתם מרוויחים,<br>ואגיד לכם אם זה עובר בבנק.<br><span class="cue">[על המסך: דוגמה: 1,000,000 ₪ → 5,200 ₪ בחודש, 30 שנה]</span><br>אני עונה לכל תגובה בסרטון.</p><b>סיום</b><p>עקבו, כדי לראות את התשובה שלכם.<br>בהצלחה.</p></div></details>
+</article><article class="scr" id="s-viral-8">
+  <header><span class="lbl">ויראלי 8</span><h3>בנק ישראל שינה ריבית, ההחזר לא זז (מצלם ביום החלטת הריבית)</h3></header>
+  <p class="meta"><b>על המסך:</b> בנק ישראל שינה ריבית. מה קורה למשכנתא שלכם?</p>
+  <p class="meta">🎥 מצלם את עצמי. מצלמים מראש בשתי גרסאות פתיחה: 'הוריד' ו'השאיר'. ביום ההחלטה אני מעלה את הגרסה הנכונה. מה שבסוגריים [כך] אני מוסיף על המסך. כ-35 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="בנק ישראל הוריד את הריבית.
+למה ההחזר שלכם כמעט לא זז?
+
+כי רק חלק אחד במשכנתא מרגיש את זה מיד:
+הפריים.
+בואו נראה כמה זה באמת.
+על כל 100,000 ₪ בפריים,
+ירידה של 0.25% חוסכת 15 ₪ בחודש.
+זה לא מטורף, ואני אומר את זה בגלוי.
+מה שבאמת משנה, זה איך בנויה המשכנתא.
+
+רוצים לדעת כמה פריים יש לכם?
+שלחו לי דו״ח יתרות. הקישור בביו.
+עקבו, יש עוד הרבה כאלה בדרך.
+בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-viral-8"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>בנק ישראל הוריד את הריבית.<br>למה ההחזר שלכם כמעט לא זז?</p><b>תסריט</b><p>כי רק חלק אחד במשכנתא מרגיש את זה מיד:<br>הפריים.<br><span class="cue">[על המסך: פריים = מיד · משתנה = בתחנה הבאה · קבועה = לא משתנה]</span><br>בואו נראה כמה זה באמת.<br>על כל 100,000 ₪ בפריים,<br>ירידה של 0.25% חוסכת 15 ₪ בחודש.<br><span class="cue">[על המסך: 100,000 ₪ פריים · ‎-0.25% · ‎-15 ₪ בחודש]</span><br>זה לא מטורף, ואני אומר את זה בגלוי.<br>מה שבאמת משנה, זה איך בנויה המשכנתא.</p><b>סיום</b><p>רוצים לדעת כמה פריים יש לכם?<br>שלחו לי דו״ח יתרות. הקישור בביו.<br>עקבו, יש עוד הרבה כאלה בדרך.<br>בהצלחה.</p></div></details>
+</article><h2>שאר התסריטים (כבר צולמו או מוכנים)</h2><details class="box"><summary>להציג</summary><article class="scr" id="s-dira-1">
+  <header><span class="lbl">טיפ 1</span><h3>אישור זכאות (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> אישור זכאות: בלעדיו לא נרשמים · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="בלי המסמך הזה, אתם לא בהגרלה.
+וזה לוקח עד 10 ימי עבודה.
+
+טיפ מספר 1: אישור זכאות.
+מוציאים אותו באינטרנט, ב-200 ₪.
+מי שיחכה שההרשמה תיפתח,
+יכול לגלות שהאישור לא הגיע בזמן.
+אז לא מחכים. מוציאים אותו השבוע.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-1"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>בלי המסמך הזה, אתם לא בהגרלה.<br>וזה לוקח עד 10 ימי עבודה.</p><b>תסריט</b><p>טיפ מספר 1: אישור זכאות.<br>מוציאים אותו באינטרנט, ב-200 ₪.<br><span class="cue">[על המסך: אלונים · מילגם · מעוף · 200 ₪ · תקף לשנה]</span><br>מי שיחכה שההרשמה תיפתח,<br>יכול לגלות שהאישור לא הגיע בזמן.<br>אז לא מחכים. מוציאים אותו השבוע.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-2">
+  <header><span class="lbl">טיפ 2</span><h3>מי בכלל זכאי (מדבר ואני מראה)</h3></header>
+  <p class="meta"><b>על המסך:</b> מי זכאי? 2 תנאים · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="חושבים שאתם זכאים לדירה בהנחה?
+בואו נבדוק את זה ב-20 שניות.
+
+טיפ מספר 2: מי זכאי.
+תנאי ראשון: אין לכם דירה,
+ולא הייתה לכם ב-3 השנים האחרונות.
+תנאי שני: אתם זוג, הורים,
+או יחידים מגיל 35.
+ועוד דבר חשוב:
+קניתם דירה בדרך? הזכייה יכולה להתבטל.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-2"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>חושבים שאתם זכאים לדירה בהנחה?<br>בואו נבדוק את זה ב-20 שניות.</p><b>תסריט</b><p>טיפ מספר 2: מי זכאי.<br>תנאי ראשון: אין לכם דירה,<br>ולא הייתה לכם ב-3 השנים האחרונות.<br><span class="cue">[על המסך: בלי דירה 3 שנים · גם לא יותר מ-1/3 דירה]</span><br>תנאי שני: אתם זוג, הורים,<br>או יחידים מגיל 35.<br><span class="cue">[על המסך: 4 הקבוצות, כולל יחידים מגיל 21 עם נכות מוכרת]</span><br>ועוד דבר חשוב:<br>קניתם דירה בדרך? הזכייה יכולה להתבטל.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-3">
+  <header><span class="lbl">טיפ 3</span><h3>עדיפות לבני המקום (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> בני המקום: היתרון שרוב האנשים לא מכירים · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="גרתם באחת הערים שבהגרלה?
+יכול להיות שיש לכם יתרון גדול.
+
+טיפ מספר 3: בני המקום.
+מי שגר בעיר 3 שנים אחרונות,
+מקבל עדיפות על חלק מהדירות שם.
+אבל שימו לב:
+קובעת רק הכתובת שרשומה במשרד הפנים.
+גרתם שם, אבל הכתובת שלכם רשומה במקום אחר?
+זה לא נחשב.
+אז תבדקו עכשיו מה רשום אצלכם.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-3"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>גרתם באחת הערים שבהגרלה?<br>יכול להיות שיש לכם יתרון גדול.</p><b>תסריט</b><p>טיפ מספר 3: בני המקום.<br>מי שגר בעיר 3 שנים אחרונות,<br>מקבל עדיפות על חלק מהדירות שם.<br><span class="cue">[על המסך: 3 השנים האחרונות, או 4 מתוך 10]</span><br>אבל שימו לב:<br>קובעת רק הכתובת שרשומה במשרד הפנים.<br>גרתם שם, אבל הכתובת שלכם רשומה במקום אחר?<br>זה לא נחשב.<br>אז תבדקו עכשיו מה רשום אצלכם.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-4">
+  <header><span class="lbl">טיפ 4</span><h3>משרתי מילואים (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> מילואים? עד חצי מהדירות שמורות לכם · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="משרתי מילואים:
+חצי מהדירות בהגרלה יכולות להיות שלכם.
+
+טיפ מספר 4.
+עד חצי מהדירות בהגרלה שמורות למשרתי מילואים.
+ומתוכן, רבע ללוחמים.
+אני בעצמי מילואימניק,
+ואני שמח שזה מגיע לכם.
+רק תדעו:
+החצי הזה הוא המקסימום.
+בפועל, זה תלוי בכמה נרשמו.
+תייגו חבר מהמילואים שצריך לשמוע את זה.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-4"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>משרתי מילואים:<br>חצי מהדירות בהגרלה יכולות להיות שלכם.</p><b>תסריט</b><p>טיפ מספר 4.<br>עד חצי מהדירות בהגרלה שמורות למשרתי מילואים.<br>ומתוכן, רבע ללוחמים.<br><span class="cue">[על המסך: עד 50% · מתוכן 25% ללוחמים]</span><br>אני בעצמי מילואימניק,<br>ואני שמח שזה מגיע לכם.<br>רק תדעו:<br>החצי הזה הוא המקסימום.<br>בפועל, זה תלוי בכמה נרשמו.<br>תייגו חבר מהמילואים שצריך לשמוע את זה.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-5">
+  <header><span class="lbl">טיפ 5</span><h3>איך נרשמים להגרלה (מדבר ואני מראה)</h3></header>
+  <p class="meta"><b>על המסך:</b> איך נרשמים להגרלה, צעד אחרי צעד · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-45 שניות. על המסך אראה המחשה מונפשת של מסכי ההרשמה, צעד אחרי צעד.</p>
+  <div class="btns"><button type="button" class="copy" data-c="אפשר להפסיד את הדירה עוד לפני ההגרלה.
+כבר בהרשמה.
+
+אז אני ממשיך בסדרת הטיפים למחיר למשתכן, דירה בהנחה.
+קבלו טיפ מספר 5: איך נרשמים, צעד אחרי צעד.
+אחד: כשההרשמה נפתחת, יש לכם לפחות 8 ימים.
+נכנסים לאתר ההרשמה להגרלות.
+שתיים: מתחברים עם תעודת זהות ומספר אישור הזכאות.
+שלוש: נכנסים לרשימת הפרויקטים, ובוחרים עד 3 יישובים.
+ארבע, ועכשיו שימו לב, כאן אנשים טועים:
+בכל יישוב מסמנים את כל הפרויקטים שמתאימים לכם.
+אני אתן לכם דוגמה. זוג שגר ברחובות.
+בוחרים את רחובות, כי שם הם בני מקום, ועוד 2 יישובים.
+ובכל אחד מהם מסמנים כמה פרויקטים.
+ההגבלה היא על יישובים, לא על פרויקטים.
+חמש: מאשרים את התקנון, ומקבלים במייל אישור הרשמה.
+וההגרלה נערכת בדרך כלל תוך 10 ימים מסגירת ההרשמה. התוצאות מגיעות במייל.
+
+כל יום טיפ אחד עד ההגרלה, ובקרוב מדריך חדש.
+תעקבו כדי שלא תפספסו, ושימו לייק אם אהבתם.
+אני גיא ג׳רפי, יועץ משכנתאות ופיננסים. בהצלחה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-5"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>אפשר להפסיד את הדירה עוד לפני ההגרלה.<br>כבר בהרשמה.</p><b>תסריט</b><p>אז אני ממשיך בסדרת הטיפים למחיר למשתכן, דירה בהנחה.<br>קבלו טיפ מספר 5: איך נרשמים, צעד אחרי צעד.<br>אחד: כשההרשמה נפתחת, יש לכם לפחות 8 ימים.<br>נכנסים לאתר ההרשמה להגרלות.<br><span class="cue">[על המסך: המחשה · אתר ההרשמה להגרלות · פתוח לפחות 8 ימים]</span><br>שתיים: מתחברים עם תעודת זהות ומספר אישור הזכאות.<br><span class="cue">[על המסך: המחשה · מסך כניסה · ת״ז + מספר אישור זכאות]</span><br>שלוש: נכנסים לרשימת הפרויקטים, ובוחרים עד 3 יישובים.<br><span class="cue">[על המסך: רשימת יישובים · ✓ עד 3]</span><br>ארבע, ועכשיו שימו לב, כאן אנשים טועים:<br>בכל יישוב מסמנים את כל הפרויקטים שמתאימים לכם.<br>אני אתן לכם דוגמה. זוג שגר ברחובות.<br>בוחרים את רחובות, כי שם הם בני מקום, ועוד 2 יישובים.<br>ובכל אחד מהם מסמנים כמה פרויקטים.<br><span class="cue">[על המסך: רחובות ✓✓✓ · יישוב 2 ✓✓ · יישוב 3 ✓✓]</span><br>ההגבלה היא על יישובים, לא על פרויקטים.<br>חמש: מאשרים את התקנון, ומקבלים במייל אישור הרשמה.<br><span class="cue">[על המסך: ✅ אישור הרשמה במייל · שמרו אותו]</span><br>וההגרלה נערכת בדרך כלל תוך 10 ימים מסגירת ההרשמה. התוצאות מגיעות במייל.</p><b>סיום</b><p>כל יום טיפ אחד עד ההגרלה, ובקרוב מדריך חדש.<br>תעקבו כדי שלא תפספסו, ושימו לייק אם אהבתם.<br><span class="cue">[בטיקטוק על המסך: אהבתם? שימו לב ❤️ ועקבו]</span><br>אני גיא ג׳רפי, יועץ משכנתאות ופיננסים. בהצלחה.</p></div></details>
+</article><article class="scr" id="s-dira-6">
+  <header><span class="lbl">טיפ 6</span><h3>כמה הון עצמי באמת צריך (מדבר ואני מראה)</h3></header>
+  <p class="meta"><b>על המסך:</b> אין דבר כזה 10% הון עצמי · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎙️ פורמט: אני מדבר, וגיא מראה. מקליטים קול בחדר שקט (או מצלמים, ואז אתה מופיע בפינה), ואני מוסיף על המסך אנימציה של כל מה שאתה אומר. מה שבסוגריים [כך] זה מה שיופיע על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="שמעתם שבדירה בהנחה צריך 10% הון עצמי?
+אין דבר כזה.
+
+טיפ מספר 6: כמה הון עצמי באמת צריך.
+יש רק 2 כללים.
+כלל 1: המינימום הוא 100,000 ₪.
+ומי שמקבל מענק של 40,000 או 60,000 ₪,
+המינימום שלו 60,000 ₪.
+כלל 2: ביום החתימה משלמים לקבלן 7% מהמחיר,
+מהכסף שלכם.
+בדירה של 1,800,000 ₪, זה 126,000 ₪.
+אז צריך את הגבוה מבין השניים.
+לא 10%. תבדקו את המספרים שלכם.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-6"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>שמעתם שבדירה בהנחה צריך 10% הון עצמי?<br>אין דבר כזה.</p><b>תסריט</b><p>טיפ מספר 6: כמה הון עצמי באמת צריך.<br>יש רק 2 כללים.<br>כלל 1: המינימום הוא 100,000 ₪.<br>ומי שמקבל מענק של 40,000 או 60,000 ₪,<br>המינימום שלו 60,000 ₪.<br><span class="cue">[על המסך: 100,000 ₪ · עם מענק: 60,000 ₪]</span><br>כלל 2: ביום החתימה משלמים לקבלן 7% מהמחיר,<br>מהכסף שלכם.<br>בדירה של 1,800,000 ₪, זה 126,000 ₪.<br><span class="cue">[על המסך: 7% × 1,800,000 = 126,000 ₪]</span><br>אז צריך את הגבוה מבין השניים.<br>לא 10%. תבדקו את המספרים שלכם.</p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article><article class="scr" id="s-dira-7">
+  <header><span class="lbl">טיפ 7</span><h3>איך בוחרים 3 יישובים (מצלם)</h3></header>
+  <p class="meta"><b>על המסך:</b> איך בוחרים 3 יישובים · מחיר למשתכן (דירה בהנחה)</p>
+  <p class="meta">🎥 פורמט: מצלם את עצמי. טלפון בגובה העיניים, אור מחלון מולך. קורא שורה, מרים עיניים למצלמה, ואומר אותה. מה שבסוגריים [כך] אני מוסיף על המסך, ולא אומרים אותו. כ-30 שניות.</p>
+  <div class="btns"><button type="button" class="copy" data-c="3 יישובים.
+זו ההחלטה שהכי משפיעה על הסיכוי שלכם לזכות.
+
+טיפ מספר 7.
+הטעות הנפוצה: לבחור 3 יישובים מבוקשים במרכז,
+ולהישאר בלי כלום.
+אני ממליץ לבנות 3 בחירות שונות.
+בחירה 1: החלום. היישוב שהכי רוצים.
+בחירה 2: האיזון. מתאים לכם, עם פחות תחרות.
+בחירה 3: הסיכוי. הרבה דירות, ומעט נרשמים.
+אבל רק יישוב שבאמת הייתם גרים בו.
+
+חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.
+עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.
+ובקרוב: המדריך המלא להגרלה.">📋 העתק לטלפרומפטר</button><label class="filmed"><input type="checkbox" data-f="s-dira-7"> צילמתי</label></div>
+  <details><summary>להציג את התסריט</summary><div class="txt"><b>פתיח</b><p>3 יישובים.<br>זו ההחלטה שהכי משפיעה על הסיכוי שלכם לזכות.</p><b>תסריט</b><p>טיפ מספר 7.<br>הטעות הנפוצה: לבחור 3 יישובים מבוקשים במרכז,<br>ולהישאר בלי כלום.<br>אני ממליץ לבנות 3 בחירות שונות.<br>בחירה 1: החלום. היישוב שהכי רוצים.<br><span class="cue">[על המסך: 1 · החלום]</span><br>בחירה 2: האיזון. מתאים לכם, עם פחות תחרות.<br><span class="cue">[על המסך: 2 · האיזון]</span><br>בחירה 3: הסיכוי. הרבה דירות, ומעט נרשמים.<br>אבל רק יישוב שבאמת הייתם גרים בו.<br><span class="cue">[על המסך: 3 · הסיכוי]</span></p><b>סיום</b><p>חכו לסרטון הבא, יש בו עוד טיפ שחייבים לדעת.<br>עקבו שלא תפספסו, ותנו לייק, או לב בטיקטוק.<br>ובקרוב: המדריך המלא להגרלה.</p></div></details>
+</article></details></section>
+<section data-panel="tasks" hidden><p class="note">סימנת משימה? כתוב לי גם בצ׳אט, ואעדכן את הרשימה אצלי.</p><h2>השבוע: להקליט ולהחליט <small>(3)</small></h2><details class="task" data-id="call-chat-leads"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="call-chat-leads"></label><span class="t">להתקשר ל-2 הלידים מהצ׳אט ולעדכן סטטוס באפליקציה</span><span class="due">עד 6.12</span></summary><div class="body"><ol><li>השמות והפרטים באפליקציה &quot;הלידים שלי&quot;.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/yitrot/leads/" target="_blank" rel="noopener">🔗 הלידים שלי</a></div></div></details><details class="task" data-id="social-invite-friends"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="social-invite-friends"></label><span class="t">להזמין חברים מהפרופיל הפרטי לעשות לייק לעמוד העסקי (10 דקות)</span><span class="due">עד 10.12</span></summary><div class="body"><ol><li>בטלפון: לפתוח את העמוד העסקי בפייסבוק (לעבור לעמוד).</li><li>ללחוץ על שלוש הנקודות ← &quot;הזמנת חברים&quot;.</li><li>לסמן את כל מי שרלוונטי (משפחה, חברים, לקוחות) וללחוץ &quot;שליחת הזמנות&quot;.</li><li>יש לך 1,034 עוקבים בפרטי ורק 119 בעמוד. זה הצעד הכי מהיר להגדיל את העמוד.</li></ol><div class="links"><a href="https://www.facebook.com/guyg.mortgage" target="_blank" rel="noopener">🔗 העמוד העסקי</a></div><p class="after">ואז: בדוח הסושיאל של יום ראשון נראה כמה נכנסו.</p></div></details><details class="task" data-id="rec-viral-1-8"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="rec-viral-1-8"></label><span class="t">לצלם 8 סרטונים ויראליים לצמיחה (כל אחד כ-30 שניות)</span><span class="due">עד 11.12</span></summary><div class="body"><ol><li>לפתוח בטלפון את דף התסריטים הוויראליים (הקישור למטה).</li><li>להתחיל ב-1 (הרכב), 6 (שכירות) ו-7 (כתבו לי סכום): הם החזקים ביותר.</li><li>פתיח אחד חזק בשנייה הראשונה, בלי &quot;שלום, אני גיא&quot;.</li><li>את 8 (ריבית) מצלמים בשתי גרסאות פתיחה, ואני מעלה ביום החלטת הריבית.</li><li>לשים את הצילומים בתיקייה &quot;סרטונים שצילמתי&quot; בדרייב ולכתוב לי.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/guy-scripts/viral/" target="_blank" rel="noopener">🔗 התסריטים הוויראליים</a></div><p class="after">ואז: אני עורך, מעלה לכל הערוצים אחרי אישור שלך, ועונה לתגובות בסרטוני המשך.</p></div></details><h2>מחכים לאישור או החלטה שלך <small>(7)</small></h2><details class="task" data-id="chat-page"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="chat-page"></label><span class="t">דף הצ'אט למודעות: לעבור על השאלות ולאשר</span></summary><div class="body"><ol><li>לפתוח את הדף בטלפון, לענות כמו לקוח, ולכתוב לי מה לשנות.</li><li>אחרי האישור אני מכין מודעה שמובילה אליו.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/yitrot/chat/" target="_blank" rel="noopener">🔗 הדף</a></div></div></details><details class="task" data-id="dira-dec-lottery"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="dira-dec-lottery"></label><span class="t">מחיר למשתכן (דירה בהנחה): לצלם את הסרטונים בלשונית &quot;לצלם&quot;, ולאשר את טיפים 2–7 המתוקנים</span><span class="due">עד 11.12</span></summary><div class="body"><ol><li>בלשונית &quot;לצלם&quot; יש כל סרטון שמחכה לך, עם תאריך ותסריט נקי להעתקה לטלפרומפטר.</li><li>הכי דחוף: סרטון מיוחד 3 (המלכודת + המחשבון) עד 11.12. את המשפט &quot;הקישור בביו&quot; אומרים פעם נוספת: &quot;הקישור בתיאור&quot;.</li><li>לאשר את טיפים 2–7 עם הפס העליון החדש (אשלח כל אחד כשהוא מוכן).</li><li>באינסטגרם: לשים את לינקטרי כקישור ראשון בביו, מהטלפון.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/guy-scripts/" target="_blank" rel="noopener">🔗 דף התסריטים</a></div><p class="after">ואז: אני עורך את הסרטון, מכין את תמונות הטיפים לכל שבוע מראש, ומעלה לכל הרשתות אחרי האישור שלך.</p></div></details><details class="task" data-id="divorce-recut"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="divorce-recut"></label><span class="t">סרטון הגירושין: לקצר ל-30 עד 40 שניות עם סיום &quot;כתבו לי בוואטסאפ&quot;?</span></summary><div class="body"><ol><li>הסרטון המלא (88 שניות) נצפה בממוצע 4 עד 12 שניות. הצעתי גרסה קצרה.</li><li>לכתוב לי כן או לא.</li></ol><div class="links"><span class="loc">📁 במחשב: הסרטון</span></div></div></details><details class="task" data-id="calc-groups"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="calc-groups"></label><span class="t">פוסט שבועי של מחשבון בקבוצות פייסבוק: להתחיל עם מחיר למשתכן?</span></summary><div class="body"><ol><li>פוסט אחד בשבוע, כל מחשבון לקהל שלו. לכתוב לי כן ואני מכין.</li></ol></div></details><details class="task" data-id="avatar"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="avatar"></label><span class="t">שבוע הבא (13.12): בדיקת שיבוט הקול שלך, כדי שאוכל להוציא סרטונים בלי שתצלם</span><span class="due">עד 13.12</span></summary><div class="body"><ol><li>קודם בודקים בחינם ב-HeyGen (3 סרטונים בחודש, קול + אווטאר): נרשמים ומצלמים סרטון אימון וסרטון אישור לפי ההוראות שלהם.</li><li>אם העברית לא טובה מספיק: ElevenLabs, קול בלבד, בתשלום חודשי (המחיר המדויק באתר שלהם לפני שמשלמים). מקליטים כמה דקות דיבור.</li><li>ההרשמה והתשלום רק אצלך. אני לא נרשם ולא משלם.</li></ol><div class="links"><a href="https://www.heygen.com/" target="_blank" rel="noopener">🔗 HeyGen</a><a href="https://elevenlabs.io/" target="_blank" rel="noopener">🔗 ElevenLabs</a></div><p class="after">ואז: אני מכין סרטון בדיקה אחד (טיפ מחיר למשתכן) בקול שלך, ואתה מחליט אם זה נשמע מספיק טוב.</p></div></details><details class="task" data-id="yaniv"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="yaniv"></label><span class="t">האתר של יניב: לאשר ולהחליט איפה לאחסן</span></summary><div class="body"><ol><li>כרגע זו כתובת בדיקה שלא מופיעה בגוגל.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/yaniv-hamadbir/" target="_blank" rel="noopener">🔗 האתר</a></div></div></details><details class="task" data-id="dira-appraiser"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="dira-appraiser"></label><span class="t">דשבורד מחיר למשתכן: מה ברירת המחדל של עלות השמאי?</span></summary><div class="body"><ol><li>כרגע 1,500 ₪. דרך הבנק המלווה אין שמאי. לכתוב לי מה לשים.</li></ol><div class="links"><span class="loc">📁 במחשב: הדשבורד</span></div></div></details><h2>דברים קטנים (5 דקות כל אחד) <small>(3)</small></h2><details class="task" data-id="tt-story-calc1"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="tt-story-calc1"></label><span class="t">טיקטוק: סטורי לריל המחשבון של 30.11 (מהאפליקציה בטלפון)</span><span class="due">עד 30.11</span></summary><div class="body"><ol><li>באפליקציה: הסרטון &quot;כמה דירה אתם באמת יכולים לקנות?&quot; ← שיתוף ← הוספה לסטורי.</li></ol></div></details><details class="task" data-id="yt-verify"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="yt-verify"></label><span class="t">יוטיוב: לאמת את הערוץ (תכונות מתקדמות), כדי שאפשר יהיה לשים תמונת שער ולהצמיד תגובות</span></summary><div class="body"><ol><li>ביוטיוב סטודיו: הגדרות ← ערוץ ← זכאות לתכונות ← &quot;תכונות מתקדמות&quot; ← אימות (קוד בטלפון או וידאו).</li><li>ב-30.11 הצמדת התגובה עם הקישור למחשבון נחסמה בגלל זה. אחרי האימות תכתוב לי ואצמיד.</li></ol><div class="links"><a href="https://studio.youtube.com/" target="_blank" rel="noopener">🔗 יוטיוב סטודיו</a></div></div></details><details class="task" data-id="vba-trust"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="vba-trust"></label><span class="t">אקסל: לבטל את הסימון &quot;תן אמון בגישה למודל האובייקטים של פרויקט VBA&quot;</span></summary><div class="body"><ol><li>קובץ ← אפשרויות ← מרכז האמון ← הגדרות מרכז האמון ← הגדרות מאקרו ← לבטל את הסימון. זה סגר אבטחה.</li></ol></div></details><h2>ישנים: עוד רלוונטי? אם לא, תכתוב לי ואמחק <small>(6)</small></h2><details class="task" data-id="rec-neighbors"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="rec-neighbors"></label><span class="t">באותה ישיבה: להקליט קריינות לסרטון המצויר &quot;שני שכנים&quot;</span><span class="due">עד 1.12</span></summary><div class="body"><ol><li>הסרטון המצויר מוכן, רק הקול נפסל (הקולות של המחשב).</li><li>להקריא את התסריט באותה צורה: משפט, 2 שניות שקט, המשפט הבא.</li></ol><div class="links"><span class="loc">📁 במחשב: התסריט</span><span class="loc">📁 במחשב: הסרטון עם הקול הישן</span></div><p class="after">ואז: אני מחליף את הקול בקול שלך ושולח לאישור.</p></div></details><details class="task" data-id="rec-13-17"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="rec-13-17"></label><span class="t">להקליט קריינות ל-5 סרטוני מסכים מונפשים (תסריטים 13 עד 17)</span><span class="due">עד 1.12</span></summary><div class="body"><ol><li>לפתוח בטלפון את דף התסריטים, תסריטים 13 עד 17.</li><li>חדר שקט, טלפון 20 ס״מ מהפה. לפני כל תסריט להגיד את המספר שלו.</li><li>משפט, 2 שניות שקט, המשפט הבא. טעית? 2 שניות שקט ומתחילים את המשפט מחדש.</li><li>לשים את ההקלטה בתיקייה סרטונים/צילומים חדשים, או לשלוח לעצמך בוואטסאפ ולכתוב לי.</li></ol><div class="links"><a href="https://guygmortgage-jpg.github.io/guy-scripts/" target="_blank" rel="noopener">🔗 דף התסריטים בטלפון</a><span class="loc">📁 במחשב: התסריטים במחשב</span><span class="loc">📁 במחשב: הסרטון לדוגמה (אישור עקרוני)</span><span class="loc">📁 במחשב: לאן לשים את ההקלטה</span></div><p class="after">ואז: אני מנקה את הקול, בונה את האנימציות, ושולח לך 5 סרטונים לאישור.</p></div></details><details class="task" data-id="intake"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="intake"></label><span class="t">שאלון ללקוח + העלאת מסמכים לדרייב (נבנה באוקטובר): להתקין את הסקריפט בגוגל</span></summary><div class="body"><ol><li>מוכן, מחכה להתקנה.</li></ol></div></details><details class="task" data-id="pay-tracker"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="pay-tracker"></label><span class="t">מעקב תשלומים בגוגל שיטס: באיזה חשבון גוגל לשמור</span></summary><div class="body"></div></details><details class="task" data-id="smart-video"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="smart-video"></label><span class="t">סרטון הדרכה על SMART: אפשר לרנדר אותו עכשיו. רוצה?</span></summary><div class="body"></div></details><details class="task" data-id="wa-notify"><summary><label onclick="event.stopPropagation()"><input type="checkbox" data-t="wa-notify"></label><span class="t">התראה בוואטסאפ על כל ליד חדש (דרך שירות חיצוני): רוצה?</span></summary><div class="body"><ol><li>היום הלידים מגיעים במייל ובדוח הבוקר.</li></ol></div></details></section>
+</main>
+<div class="toast" id="toast">הועתק! עכשיו מדביקים בטלפרומפטר</div>
+<script type="application/json" id="data">{"items":[{"d":"2026-12-06","t":"16:00","l":"טיפ 1","x":"אישור זכאות","s":"posted","b":"","f":"s-dira-1"},{"d":"2026-12-07","t":"16:00","l":"טיפ 2","x":"מי בכלל זכאי","s":"posted","b":"","f":"s-dira-2"},{"d":"2026-12-08","t":"16:00","l":"סרטון מיוחד 1","x":"3 דברים שאף אחד לא אומר לכם","s":"film","b":"2026-12-07","f":"s-dira-11"},{"d":"2026-12-09","t":"16:00","l":"טיפ 3","x":"עדיפות לבני המקום","s":"ready","b":"","f":"s-dira-3"},{"d":"2026-12-10","t":"16:00","l":"טיפ 4","x":"משרתי מילואים","s":"ready","b":"","f":"s-dira-4"},{"d":"2026-12-11","t":"07:00","l":"טיפ 5","x":"איך נרשמים להגרלה","s":"ready","b":"","f":"s-dira-5"},{"d":"2026-12-12","t":"20:00","l":"קרוסלה","x":"מה עושים כבר עכשיו? (12 שקפים, במוצאי שבת)","s":"ready","b":"","f":""},{"d":"2026-12-13","t":"08:00","l":"השקה","x":"המחשבון והמדריך המעודכן עולים לאוויר (אני מעלה ובודק)","s":"ready","b":"","f":""},{"d":"2026-12-13","t":"16:00","l":"טיפ 6","x":"כמה הון עצמי באמת צריך","s":"ready","b":"","f":"s-dira-6"},{"d":"2026-12-13","t":"19:30","l":"סרטון מיוחד 3","x":"המלכודת של הזוכים + המחשבון","s":"film","b":"2026-12-11","f":"s-dira-14"},{"d":"2026-12-14","t":"16:00","l":"טיפ 7","x":"איך בוחרים 3 יישובים","s":"ready","b":"","f":"s-dira-7"},{"d":"2026-12-15","t":"16:00","l":"סרטון מיוחד 2","x":"45 דקות לבחור דירה","s":"film","b":"2026-12-12","f":"s-dira-12"},{"d":"2026-12-16","t":"16:00","l":"טיפ 8","x":"המחשבון: שמאות מול חוזה","s":"film","b":"2026-12-13","f":"s-dira-8"},{"d":"2026-12-17","t":"16:00","l":"טיפ 9","x":"הגרלות המשך והשלמה","s":"film","b":"2026-12-14","f":"s-dira-9"},{"d":"2026-12-18","t":"07:00","l":"טיפ 10","x":"מיתוס או אמת: 3 מיתוסים","s":"film","b":"2026-12-15","f":"s-dira-10"},{"d":"2026-12-20","t":"16:00","l":"טיפ 11","x":"אישור עקרוני לפני יום הבחירה","s":"write","b":"","f":""},{"d":"2026-12-21","t":"16:00","l":"טיפ 12","x":"מחשבים לכם: חוזה מעל 2,100,000","s":"film","b":"2026-12-18","f":"s-dira-13"},{"d":"2026-12-22","t":"16:00","l":"סרטון מצולם","x":"זכיתם? מה עושים ב-72 השעות הראשונות","s":"write","b":"","f":""},{"d":"2026-12-23","t":"16:00","l":"טיפ 13","x":"לא זכיתם? מה עושים עכשיו","s":"write","b":"","f":""},{"d":"2026-12-24","t":"16:00","l":"טיפ 14","x":"מתחרטים על זכייה? 72 שעות","s":"ready","b":"","f":""},{"d":"2026-12-25","t":"07:00","l":"טיפ 15","x":"20% מהכיס תוך 45 יום","s":"ready","b":"","f":""},{"d":"2026-12-27","t":"16:00","l":"טיפ 16","x":"מה לא כלול בדירה","s":"ready","b":"","f":""},{"d":"2026-12-28","t":"16:00","l":"טיפ 17","x":"הקבלן מאחר? מגיע לכם פיצוי","s":"ready","b":"","f":""},{"d":"2026-12-29","t":"16:00","l":"סרטון מצולם","x":"שאלתם, עניתי","s":"write","b":"","f":""},{"d":"2026-12-30","t":"16:00","l":"טיפ 18","x":"מתי מותר למכור","s":"ready","b":"","f":""},{"d":"2026-12-31","t":"16:00","l":"טיפ 19","x":"5 טעויות שעולות הכי ביוקר (קרוסלה)","s":"ready","b":"","f":""},{"d":"2027-01-01","t":"07:00","l":"טיפ 20","x":"שאלו אותי הכול (סטורי)","s":"ready","b":"","f":""}],"tasks":[{"id":"call-chat-leads","x":"להתקשר ל-2 הלידים מהצ׳אט ולעדכן סטטוס באפליקציה","due":"6.12"},{"id":"social-invite-friends","x":"להזמין חברים מהפרופיל הפרטי לעשות לייק לעמוד העסקי (10 דקות)","due":"10.12"},{"id":"rec-viral-1-8","x":"לצלם 8 סרטונים ויראליים לצמיחה (כל אחד כ-30 שניות)","due":"11.12"},{"id":"chat-page","x":"דף הצ'אט למודעות: לעבור על השאלות ולאשר","due":""},{"id":"dira-dec-lottery","x":"מחיר למשתכן (דירה בהנחה): לצלם את הסרטונים בלשונית \"לצלם\", ולאשר את טיפים 2–7 המתוקנים","due":"11.12"},{"id":"divorce-recut","x":"סרטון הגירושין: לקצר ל-30 עד 40 שניות עם סיום \"כתבו לי בוואטסאפ\"?","due":""},{"id":"calc-groups","x":"פוסט שבועי של מחשבון בקבוצות פייסבוק: להתחיל עם מחיר למשתכן?","due":""},{"id":"avatar","x":"שבוע הבא (13.12): בדיקת שיבוט הקול שלך, כדי שאוכל להוציא סרטונים בלי שתצלם","due":"13.12"},{"id":"yaniv","x":"האתר של יניב: לאשר ולהחליט איפה לאחסן","due":""},{"id":"dira-appraiser","x":"דשבורד מחיר למשתכן: מה ברירת המחדל של עלות השמאי?","due":""},{"id":"tt-story-calc1","x":"טיקטוק: סטורי לריל המחשבון של 30.11 (מהאפליקציה בטלפון)","due":"30.11"},{"id":"yt-verify","x":"יוטיוב: לאמת את הערוץ (תכונות מתקדמות), כדי שאפשר יהיה לשים תמונת שער ולהצמיד תגובות","due":""},{"id":"vba-trust","x":"אקסל: לבטל את הסימון \"תן אמון בגישה למודל האובייקטים של פרויקט VBA\"","due":""},{"id":"rec-neighbors","x":"באותה ישיבה: להקליט קריינות לסרטון המצויר \"שני שכנים\"","due":"1.12"},{"id":"rec-13-17","x":"להקליט קריינות ל-5 סרטוני מסכים מונפשים (תסריטים 13 עד 17)","due":"1.12"},{"id":"intake","x":"שאלון ללקוח + העלאת מסמכים לדרייב (נבנה באוקטובר): להתקין את הסקריפט בגוגל","due":""},{"id":"pay-tracker","x":"מעקב תשלומים בגוגל שיטס: באיזה חשבון גוגל לשמור","due":""},{"id":"smart-video","x":"סרטון הדרכה על SMART: אפשר לרנדר אותו עכשיו. רוצה?","due":""},{"id":"wa-notify","x":"התראה בוואטסאפ על כל ליד חדש (דרך שירות חיצוני): רוצה?","due":""}]}</script>
 <script>
-var KEY='tp-dira-v3',LBL={done:'צולם',bad:'לא טוב',del:'למחוק',edit:'לערוך (יותר מקצועי ומעניין)'},ORDER=['done','edit','bad','del'];
-var TITLES={"1":"טיפ 1: אישור זכאות (מצלם)","2":"טיפ 2: מי בכלל זכאי (מדבר ואני מראה)","3":"טיפ 3: עדיפות לבני המקום (מצלם)","4":"טיפ 4: משרתי מילואים (מצלם)","5":"טיפ 5: איך נרשמים להגרלה (מדבר ואני מראה)","6":"טיפ 6: כמה הון עצמי באמת צריך (מדבר ואני מראה)","7":"טיפ 7: איך בוחרים 3 יישובים (מצלם)","8":"טיפ 8: המחשבון שלי: כמה משכנתא תקבלו בדירה בהנחה (מצלם + הקלטת מסך)","9":"טיפ 9: ההגרלה שאף אחד לא מדבר עליה (מצלם)","10":"טיפ 10: מיתוס או אמת: 3 מיתוסים על דירה בהנחה (מדבר ואני מראה)","11":"סרטון מיוחד 1: 3 דברים שאף אחד לא אומר (מצלם)","12":"סרטון מיוחד 2: 45 דקות לבחור דירה (מצלם)","13":"טיפ 12: מחשבים לכם: חוזה מעל 2,100,000 (מדבר ואני מראה)","14":"סרטון מיוחד 3: המלכודת של הזוכים + המחשבון (מצלם + הקלטת מסך)"};
-var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function paint(n){var r=st[n]||{},a=document.querySelector('.jump a[data-n="'+n+'"]'),art=document.getElementById('v'+n);
- document.querySelectorAll('.st button[data-n="'+n+'"]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===r.s?'true':'false')});
- if(a){a.className=r.s?'s-'+r.s:''}
- if(art){art.classList.toggle('is-del',r.s==='del');art.classList.toggle('is-done',r.s==='done')}}
-function summary(){var lines=[],cnt=0;ORDER.forEach(function(k){var items=Object.keys(st).filter(function(n){return st[n].s===k}).sort(function(a,b){return a-b});
- if(items.length){cnt+=items.length;lines.push(LBL[k]+':');items.forEach(function(n){lines.push('- '+n+' '+TITLES[n]+(st[n].note?' | הערה: '+st[n].note:''))})}});
- var notesOnly=Object.keys(st).filter(function(n){return !st[n].s&&st[n].note});
- if(notesOnly.length){lines.push('הערות:');notesOnly.forEach(function(n){lines.push('- '+n+' '+TITLES[n]+' | '+st[n].note)})}
- document.getElementById('sumtxt').textContent=cnt?('סימנת '+cnt+' תסריטים. לחיצה על הכפתור מעתיקה הכול, ואז מדביקים לי בצ׳אט.'):'עוד לא סימנת אף תסריט. מתחת לכל תסריט אפשר לבחור: צולם, לא טוב, למחוק או לערוך.';
- return 'סטטוס תסריטים לטלפרומפטר:\n'+(lines.length?lines.join('\n'):'(אין בחירות עדיין)')}
-document.querySelectorAll('.st button').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-n'),s=b.getAttribute('data-s');st[n]=st[n]||{};st[n].s=(st[n].s===s)?'':s;save();paint(n);summary()})});
-document.querySelectorAll('.note').forEach(function(i){var n=i.getAttribute('data-n');if(st[n]&&st[n].note)i.value=st[n].note;i.addEventListener('input',function(){st[n]=st[n]||{};st[n].note=i.value.trim();save();summary()})});
-Object.keys(TITLES).forEach(paint);summary();
-function copyTo(b,text,box,label){function ok(){b.textContent='הועתק. אפשר להדביק';b.classList.add('done');setTimeout(function(){b.textContent=label;b.classList.remove('done')},2500)}
- function manual(){box.value=text;box.hidden=false;box.focus();box.select();b.textContent='סמנו והעתיקו את הטקסט למטה'}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,manual)}else{manual()}}
-document.querySelectorAll('article .copy').forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-n'),t=document.getElementById('t'+n);copyTo(b,t.value,t,'העתק לטלפרומפטר')})});
-document.getElementById('sendsum').addEventListener('click',function(){copyTo(this,summary(),document.getElementById('sumbox'),'העתק את הבחירות לשליחה ל-Claude')});
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var get = function(k){ try{ return JSON.parse(localStorage.getItem(k) || '{}'); }catch(e){ return {}; } };
+  var put = function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  var filmed = get('hub-filmed'), doneT = get('hub-tasks');
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var now = new Date(), today = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+  var tmr = new Date(now.getTime() + 864e5), tomorrow = tmr.getFullYear() + '-' + pad(tmr.getMonth()+1) + '-' + pad(tmr.getDate());
+  var DAY = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+  var dl = function(iso){ var d = new Date(iso + 'T12:00:00'); return DAY[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth()+1); };
+
+  function tab(name){
+    document.querySelectorAll('nav button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
+    document.querySelectorAll('section[data-panel]').forEach(function(s){ s.hidden = s.getAttribute('data-panel') !== name; });
+  }
+  document.querySelector('nav').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b){ tab(b.getAttribute('data-tab')); window.scrollTo(0,0); } });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-tab]'); if (a && a.tagName === 'A'){ e.preventDefault(); tab(a.getAttribute('data-tab')); var t = document.querySelector(a.getAttribute('href')); if (t){ t.scrollIntoView(); var d = t.querySelector('details'); if (d) d.open = true; } }
+    var c = e.target.closest('.copy'); if (c){
+      var txt = c.getAttribute('data-c');
+      var ok = function(){ c.classList.add('ok'); c.textContent = '✓ הועתק'; var t = document.getElementById('toast'); t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; c.classList.remove('ok'); c.textContent = '📋 העתק לטלפרומפטר'; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){ fallback(txt); ok(); }); else { fallback(txt); ok(); }
+    }
+  });
+  function fallback(txt){ var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+
+  function paint(){
+    var left = 0;
+    document.querySelectorAll('input[data-f]').forEach(function(i){ var on = !!filmed[i.getAttribute('data-f')]; i.checked = on; i.closest('.scr').classList.toggle('isfilmed', on); });
+    document.querySelectorAll('.row[data-f]').forEach(function(r){ if (r.classList.contains('film')){ var on = !!filmed[r.getAttribute('data-f')]; r.classList.toggle('done-film', on); r.querySelector('.st').textContent = on ? '✓ צולם · אני עורך' : '🎥 לצלם'; } });
+    D.items.forEach(function(it){ if (it.s === 'film' && !filmed[it.f]) left++; });
+    document.getElementById('nFilm').textContent = left || '';
+    document.querySelectorAll('input[data-t]').forEach(function(i){ var on = !!doneT[i.getAttribute('data-t')]; i.checked = on; i.closest('.task').classList.toggle('done', on); });
+    document.querySelectorAll('.day').forEach(function(d){ var dt = d.getAttribute('data-date'); d.classList.toggle('today', dt === today); d.classList.toggle('past', dt < today); });
+    todayBox();
+  }
+  document.addEventListener('change', function(e){
+    var f = e.target.getAttribute('data-f'), t = e.target.getAttribute('data-t');
+    if (f){ filmed[f] = e.target.checked; put('hub-filmed', filmed); paint(); }
+    if (t){ doneT[t] = e.target.checked; put('hub-tasks', doneT); paint(); }
+  });
+
+  function li(html){ return '<li>' + html + '</li>'; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function todayBox(){
+    var up = D.items.filter(function(i){ return i.d === today; }), up2 = D.items.filter(function(i){ return i.d === tomorrow; });
+    var film = D.items.filter(function(i){ return i.s === 'film' && !filmed[i.f]; }).sort(function(a,b){ return (a.b || a.d) < (b.b || b.d) ? -1 : 1; });
+    var tk = D.tasks.filter(function(t){ return t.due && !doneT[t.id]; });
+    var h = '<div class="box"><h3>עולה היום (' + dl(today) + ')</h3>' + (up.length ? '<ul>' + up.map(function(i){ return li('<b>' + i.t + '</b> · ' + esc(i.l) + ': ' + esc(i.x)); }).join('') + '</ul>' : '<p class="empty">היום לא עולה כלום.</p>') + '</div>';
+    h += '<div class="box"><h3>מחר (' + dl(tomorrow) + ')</h3>' + (up2.length ? '<ul>' + up2.map(function(i){ return li('<b>' + i.t + '</b> · ' + esc(i.l) + ': ' + esc(i.x)); }).join('') + '</ul>' : '<p class="empty">מחר לא עולה כלום.</p>') + '</div>';
+    h += '<div class="box"><h3>🎥 לצלם (' + film.length + ')</h3>' + (film.length ? '<ul>' + film.slice(0,5).map(function(i){ var late = i.b && i.b < today; return li('<a href="#' + i.f + '" data-tab="film"><b>' + esc(i.l) + '</b>: ' + esc(i.x) + '</a>' + (i.b ? ' · <span style="color:#b4232f;font-weight:700">' + (late ? 'באיחור! ' : '') + 'עד ' + dl(i.b) + '</span>' : '')); }).join('') + '</ul>' : '<p class="empty">אין מה לצלם כרגע. 👏</p>') + '</div>';
+    h += '<div class="box"><h3>משימות עם תאריך</h3>' + (tk.length ? '<ul>' + tk.map(function(t){ return li(esc(t.x) + ' · <b>עד ' + esc(t.due) + '</b>'); }).join('') + '</ul>' : '<p class="empty">אין.</p>') + '</div>';
+    document.getElementById('todayBox').innerHTML = h;
+  }
+  paint();
+})();
 </script>
 </body></html>
